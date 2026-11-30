@@ -1,5 +1,8 @@
 # Replaying seven Receipt-context cases
 
+> **Supplemental execution, 30 November 2026 (JST):** The remaining 15 case IDs now have 24 bounded synthetic assessments. Both Python and Go reports matched the separately committed oracle; the original seven cases/eight assessments also reproduced the recorded outputs. See [the dated result record](additional/observations-2026-11-30.md) and [CI run 46343152538](https://github.com/veritaschain/vcp-spec/actions/runs/46343152538). The earlier statements about 15 unexecuted cases describe the 27 November baseline, not the current draft branch. No independent implementation, normative adoption or full SCITT/VCP conformance is established.
+
+
 The 27 November 2026 VSO experiment verifies two ordinary, synthetic Receipts for the same Signed Statement. One Receipt was issued under the retired fixture key K1 and the other under the current fixture key K2. Python and Go read the same fixed bytes, independently compute the inclusion result, and select authorized context from a local trust input. Both implementations and the fixture generator originate from this experiment. Independent external reproduction remains open in [issue 37](https://github.com/veritaschain/vcp-spec/issues/37).
 
 ## Observations

@@ -1,5 +1,8 @@
 # Candidate experiment cases
 
+> **Supplemental execution, 30 November 2026 (JST):** The remaining 15 case IDs now have 24 bounded synthetic assessments. Both Python and Go reports matched the separately committed oracle; the original seven cases/eight assessments also reproduced the recorded outputs. See [the dated result record](replay/additional/observations-2026-11-30.md) and [CI run 46343152538](https://github.com/veritaschain/vcp-spec/actions/runs/46343152538). The earlier statements about 15 unexecuted cases describe the 27 November baseline, not the current draft branch. No independent implementation, normative adoption or full SCITT/VCP conformance is established.
+
+
 **Proposed 25 November 2026; partial first-party replay 27 November 2026.**
 The 22 expectations below follow the [Receipt context candidate](README.md)
 and extend [RC-01 through RC-12](../scitt-profile-06-followup-2026-11-20/receipt-context-test-plan.md).
