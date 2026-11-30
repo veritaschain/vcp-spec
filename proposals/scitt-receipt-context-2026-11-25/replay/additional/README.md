@@ -31,12 +31,16 @@ Reproduce from the replay directory:
 work=$(mktemp -d)
 python additional/generate.py --output "$work/fixtures.json"
 python additional/verify.py "$work/fixtures.json" > "$work/python.json"
-python additional/compare.py "$work/fixtures.json" "$work/python.json"
-sha256sum "$work/fixtures.json" "$work/python.json"
+(cd go && go run -mod=readonly ./extra "$work/fixtures.json") > "$work/go.json"
+python additional/compare.py "$work/fixtures.json" "$work/python.json" "$work/go.json"
+sha256sum "$work/fixtures.json" "$work/python.json" "$work/go.json"
 ```
 
 The output records source, statement/entry/Receipt digests, the diagnostic
 signature math, rule matches and scoped outcome. An execution error is not a
 successful negative vector. Five additional properties remain unassessed.
-A second-language run and independent external reproduction are separate
-completion gates; this initial supplement is not a full SCITT/VCP implementation.
+The Go implementation decodes the same raw fixtures with fxamacker CBOR, uses the
+standard-library Ed25519 implementation, and computes the proof and context
+outcomes without loading the oracle. Both complete parsed reports must agree.
+Independent external reproduction is a separate completion gate; this supplement
+is not a full SCITT/VCP implementation.

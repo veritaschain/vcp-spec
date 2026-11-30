@@ -47,11 +47,13 @@ jobs:
           mkdir -p "$RUNNER_TEMP/scitt-additional"
           python additional/generate.py --output "$RUNNER_TEMP/scitt-additional/fixtures.json"
           python additional/verify.py "$RUNNER_TEMP/scitt-additional/fixtures.json" > "$RUNNER_TEMP/scitt-additional/python.json"
-          python additional/compare.py "$RUNNER_TEMP/scitt-additional/fixtures.json" "$RUNNER_TEMP/scitt-additional/python.json"
+          (cd go && go run -mod=readonly ./extra "$RUNNER_TEMP/scitt-additional/fixtures.json") > "$RUNNER_TEMP/scitt-additional/go.json"
+          python additional/compare.py "$RUNNER_TEMP/scitt-additional/fixtures.json" "$RUNNER_TEMP/scitt-additional/python.json" "$RUNNER_TEMP/scitt-additional/go.json"
           python --version > "$RUNNER_TEMP/scitt-additional/environment.txt"
           python -m pip freeze >> "$RUNNER_TEMP/scitt-additional/environment.txt"
+          go version >> "$RUNNER_TEMP/scitt-additional/environment.txt"
           git rev-parse HEAD >> "$RUNNER_TEMP/scitt-additional/environment.txt"
-          (cd "$RUNNER_TEMP/scitt-additional" && sha256sum fixtures.json python.json environment.txt > SHA256SUMS)
+          (cd "$RUNNER_TEMP/scitt-additional" && sha256sum fixtures.json python.json go.json environment.txt > SHA256SUMS)
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
