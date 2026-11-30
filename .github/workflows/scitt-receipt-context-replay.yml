@@ -42,3 +42,20 @@ jobs:
           (cd go && go run -mod=readonly . ..) > "$RUNNER_TEMP/replay-go.json"
       - name: Compare both reports with the expected results
         run: python compare.py "$RUNNER_TEMP/replay-python.json" "$RUNNER_TEMP/replay-go.json"
+      - name: Generate and verify the separate supplemental cases
+        run: |
+          mkdir -p "$RUNNER_TEMP/scitt-additional"
+          python additional/generate.py --output "$RUNNER_TEMP/scitt-additional/fixtures.json"
+          python additional/verify.py "$RUNNER_TEMP/scitt-additional/fixtures.json" > "$RUNNER_TEMP/scitt-additional/python.json"
+          python additional/compare.py "$RUNNER_TEMP/scitt-additional/fixtures.json" "$RUNNER_TEMP/scitt-additional/python.json"
+          python --version > "$RUNNER_TEMP/scitt-additional/environment.txt"
+          python -m pip freeze >> "$RUNNER_TEMP/scitt-additional/environment.txt"
+          git rev-parse HEAD >> "$RUNNER_TEMP/scitt-additional/environment.txt"
+          (cd "$RUNNER_TEMP/scitt-additional" && sha256sum fixtures.json python.json environment.txt > SHA256SUMS)
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: scitt-additional-first-party-results
+          path: ${{ runner.temp }}/scitt-additional/
+          if-no-files-found: error
+          retention-days: 30
