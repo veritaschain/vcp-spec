@@ -74,6 +74,67 @@ This note does not amend the existing receipt-context draft or PR #45.
    classical. Do not introduce unregistered DILITHIUM3 or otherwise select
    a new identifier in this intake.
 
+### Supplemental LTEP design inputs (5 December 2026)
+
+Long-Term Evidence Preservation (LTEP) is the working name for a VAP
+Shared Assurance Core candidate under VAP PR #97 / R7, not a VCP module,
+adopted capability or conformance requirement. Review it across the
+VCP/VAP boundary without treating a VAP decision as VCP adoption.
+
+- Co-design P12 §2, R1, R3, R5 and R7 with CP-004: protected statement,
+  event/leaf and signature coverage, batch linkage and a separately
+  typed renewal predecessor, trusted policy, and the external
+  commitment. Aim for a single versioned transition of the envelope
+  for new evidence; preserve original bytes and legacy rule selection.
+  Later algorithm additions should use the reviewed envelope if suitable,
+  not assume indefinite layout compatibility. Review classes separately.
+- For VCP-PRIVACY, §3.2.2 ERASURE and the Annex, hash-tree renewal over
+  exact retained committed ciphertext and prior proofs is a new
+  detached commitment, not replacement of the original EventHash.
+  Plaintext unavailability is not itself an integrity failure; valid
+  ciphertext integrity/existence says nothing by itself about plaintext
+  contents, confidentiality or actual DEK destruction. Evaluate
+  destruction evidence independently. If ciphertext or required bytes
+  were lawfully deleted, delimit the retained scope; an old hash alone
+  is not sufficient. Do not recover keys, regenerate erased data or
+  introduce a new verifier status. Proposed cases: valid/altered
+  ciphertext after ERASURE, unavailable key without destruction proof,
+  retained key copy despite assertion, removed ciphertext and partial
+  scope. Not executed.
+- [NIST IR 8547 Final](https://doi.org/10.6028/NIST.IR.8547), released
+  27 October 2026, §4.1.1 Tables 2–3 (printed pp. 15–16): EdDSA is
+  deprecated after 2030 and disallowed after 2035 under NIST's
+  guidance; ML-DSA and SLH-DSA (SHA2/SHAKE 128/192/256 s/f) are listed.
+  §4.1 separates legacy processing from new protection. The dates
+  are not VCP deadlines or a conclusion about any historical signature;
+  earlier US federal deadlines may apply separately. The table text
+  was checked; page-image retrieval was unavailable.
+- The [UK NCSC statement of 1 December 2026](https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research)
+  regards the recent lattice research as theoretical rather than a
+  practical break of ML-KEM/ML-DSA and retains its migration advice.
+  Consider signature-family diversification, not emergency replacement.
+- [draft-ietf-cose-sphincs-plus-11](https://datatracker.ietf.org/doc/draft-ietf-cose-sphincs-plus/11/),
+  §§3/7.1, proposes category-1 SLH-DSA-SHA2-128s and
+  SLH-DSA-SHAKE-128s only; -51/-52 are requested, not final values in
+  that draft. It is listed for the [17 December 2026 telechat](https://datatracker.ietf.org/iesg/agenda/documents/).
+  FIPS 205 is distinct from the unfinished COSE registration; no
+  VCP algorithm or higher-category COSE identifier is selected.
+- [The Merge](https://ethereum.org/roadmap/merge/) dates Ethereum's
+  mainnet PoS transition to 15 September 2022. The [consensus spec](https://ethereum.github.io/consensus-specs/specs/phase0/beacon-chain/)
+  verifies aggregate BLS attestations in `is_valid_indexed_attestation`
+  and derives checkpoint finality from participation in
+  `process_justification_and_finalization`. Distinguish PoS signature
+  assumptions, PoW chain assumptions, and independently trusted
+  checkpoints from proof of the exact committed bytes and time.
+- The size-table finding in §6.3.1 is also corroborated by the
+  [NIST NCCoE 2024 PQC interoperability presentation, p. 9](https://csrc.nist.gov/csrc/media/Presentations/2024/panel-nccoe-interoperability-and-performance/images-media/panel-nccoe-interoperability-pqc2024.pdf#page=9)
+  (ML-DSA-44 public key 1,312 bytes, signature 2,420 bytes;
+  Falcon-512 public key 897 bytes, illustrative signature 666 bytes).
+  The presentation is not a final FN-DSA encoding specification.
+  The FIPS 204 standard's naming and exact parameters, the historical
+  enum and signature encodings need separate review; do not silently
+  equate pre-standard and standardized encodings.
+
 ## 3. Proposed review evidence (not executed)
 
 - Positive and negative protected statement/signature/anchor-binding
