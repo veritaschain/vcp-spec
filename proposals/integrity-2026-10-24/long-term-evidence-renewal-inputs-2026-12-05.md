@@ -17,7 +17,10 @@ The frameworks have separate governance; neither decides the other's changes.
 | §6.1.1, §6.3.1, §6.4, §7.1 | Event signing is required but exact event-signature input is unspecified; the example signs decoded Merkle root bytes. Do not infer that no implementation signs events. | CP-004; existing SDK interpretation is not an adopted rule. |
 | §6.3.3 AnchorRecord and Silver example | Root-only signature omits count, endpoints and PolicyID. The illustrative external timestamp request carries the root, not the signature or all metadata. A root inclusion/existence claim is narrower than historical attribution. | CP-003/004; SCITT/VCP -07 §9 item 2. |
 | Appendix E.1–E.3, §1.5.1 | Optional PQC fields do not settle common signed-message coverage, protected suite, trusted key identity, or removal of a required signature. E.2 uses an unregistered DILITHIUM3 example. | CP-004 and separate registry/policy work; CP-007 for potential non-normative example correction. |
-| §12 Cryptography | NIST SP 800-208 is *Recommendation for Stateful Hash-Based Signature Schemes*, not the generic title used in the reference. | CP-007 potential bibliography correction. |
+| §12 Cryptography | NIST SP 800-208 is *Recommendation for Stateful Hash-Based Signature Schemes*, not the generic title used in the reference. The FIPS 204 entry carries the pre-standard name "(Dilithium)". | CP-007 potential bibliography correction. |
+| §6.3.1 SignAlgo table, "Key Size" column | `DILITHIUM2` is given as 2420 bytes and `FALCON512` as 897 bytes. For ML-DSA-44, 2,420 bytes is the signature size and the public key is 1,312 bytes; 897 bytes is the Falcon-512 public-key size, and its signature is about 666 bytes. The column mixes two quantities. Sizes were checked against the [Open Quantum Safe ML-DSA parameter table](https://openquantumsafe.org/liboqs/algorithms/sig/ml-dsa); the FIPS 204 PDF was not re-read, and FIPS 206 is not final. | CP-007 potential P correction of an informative table; the identifiers themselves belong to registry work. |
+| Appendix E, opening paragraph | The v1.2 text says the recommendations "do not constitute v1.1 requirements". | CP-007 potential P correction. |
+| §6.3.3 anchor tiers and target table | "Public Blockchain" names "Ethereum, Bitcoin, etc." as one class. Ethereum uses proof of stake, where finality is reached by validator votes ([ethereum.org, Gasper](https://ethereum.org/developers/docs/consensus-mechanisms/pos/gasper/)), which are signatures; a proof-of-work chain rests on accumulated work. The two do not give the same property once a signature algorithm fails. | Input to question 5 below; no target is added or removed here. |
 | Annex §7; §6.3.3 | Target availability and retention do not establish how existing evidence is renewed before its signature, hash, timestamp or trust assumptions deteriorate. | Input to CP-004's migration discussion, with separate change classification before any renewal rule is adopted. |
 
 The published -07 uses Receipts for inclusion only; its §9 item 6 leaves
@@ -100,7 +103,7 @@ or reset, and no IETF submission or new release is authorized by this note.
 ## Sources
 
 - [VCP v1.2 canonical English text at baseline](https://github.com/veritaschain/vcp-spec/blob/03bbfe5f68ec9a81f32108146a3ebe43d0800541/spec/v1.2/VCP-Specification-v1_2_en.md)
-- [SCITT/VCP -07 mirror](https://ftp.registro.br/internet-drafts/draft-kamimura-scitt-vcp-07.txt) (mirror text reviewed; official archive not retrieved directly)
+- [SCITT/VCP -07, official archive](https://www.ietf.org/archive/id/draft-kamimura-scitt-vcp-07.txt) (the review read a mirror copy; a follow-up check on 5 December 2026 found the official archive text, the mirror copy and the copy stored in this repository byte-identical, SHA-256 `9c96f008cfef43173947ade282277642fee974c8492e6a70e37cb600a7c600df`)
 - [RFC 4998](https://www.rfc-editor.org/rfc/rfc4998) §§1.2, 5
 - [RFC 3161](https://www.rfc-editor.org/rfc/rfc3161) §1
 - [RFC 9942](https://www.rfc-editor.org/rfc/rfc9942) §§5, 7
