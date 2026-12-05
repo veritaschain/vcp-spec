@@ -45,6 +45,13 @@ the source locations remain visible in the known-issue inventory.
 | B-5 | §6.3.3 mixes RFC 3161 and qualified status, limits TSA tiers while allowing FreeTSA at Silver, and names a database/SOC 2 example without a cryptographic verification contract. Annex §8.8 mixes anchor frequencies under a Gold heading. | Candidate P terminology/cost clarification where no acceptance rule changes. Determine target classification, qualification evidence and concrete verification mechanisms before changing allowed targets; such changes may need M/X. Do not infer either qualification or cryptographic anchoring from a product name or SOC 2 alone. |
 | B-6 | §7.1 attaches MerkleRoot/MerkleIndex/AnchorReference after closing the batch; they lie outside EventHash. | Define captured, signed, batched and externally anchored evidence states and authenticated attachment associations. Relate them to append-only storage without asserting that all event content is mutable until anchoring. Coverage/state changes belong in CP-004/006 with migration review; a README notice does not settle their class. |
 
+### Supplemental intake — 5 December 2026
+
+| Audit item | Verified observation | Proposed route and remaining evidence |
+|---|---|---|
+| A-5 | Appendix E.2 names `DILITHIUM3`, which is absent from §1.5.1 and the v1.2 schema's SignAlgo enum. §12 misnames NIST SP 800-208 and labels FIPS 204 "(Dilithium)". The §6.3.1 "Key Size" column gives a signature size for `DILITHIUM2` and a public-key size for `FALCON512`. Appendix E's opening paragraph refers to "v1.1 requirements". | Review the unsupported illustrative value, bibliographic titles, key/signature size columns and Appendix E version wording as potential P work only if acceptance and signed bytes are unchanged. Any new algorithm or identifier belongs in separate registry work; no replacement value is assigned. |
+| B-7 | §6.3.3's Silver example anchors only the root, while §6.3.1's root signature omits batch metadata. Appendix E does not establish historical proof of the original signer or mandatory hybrid coverage; Annex §7 addresses target continuity, not renewal before cryptographic deterioration. | Input to CP-004 (coverage, protected statement and external commitment, migration), with separate classification for future renewal policy and algorithm-registry changes. See [long-term evidence review inputs](../integrity-2026-10-24/long-term-evidence-renewal-inputs-2026-12-05.md). No new acceptance rule, test result or change decision. |
+
 ## 3. Evidence boundaries
 
 - The timestamp arithmetic is reproducible with integer quotient/remainder and
