@@ -239,6 +239,14 @@ Recorded 2026-11-21 (static source review at `f7c9c2dd88f2e01841966a0743ad3f407e
 |----------|-------|
 | [draft-kamimura-scitt-vcp-06](https://www.ietf.org/archive/id/draft-kamimura-scitt-vcp-06.txt), Acknowledgements | Revision -06 thanks "the members of the VeritasChain Standards Organization Technical Committee". No membership or decision record of a VCP Technical Committee has been published (see the Revision History entry above). A posted revision cannot be changed; [revision -07](https://www.ietf.org/archive/id/draft-kamimura-scitt-vcp-07.txt), posted 2026-11-24, removes the sentence |
 
+Recorded 2026-12-05 (first-party, AI-assisted static review at `03bbfe5f68ec9a81f32108146a3ebe43d0800541`; informative, no requirement changed):
+
+| Location | Issue |
+|----------|-------|
+| Appendix E.2; §1.5.1; schema `SignAlgo` | The High Assurance example recommends `DILITHIUM3`, which is not a registered VCP v1.2 SignAlgo value. It is an informative example, not an algorithm assignment. Selection of a replacement or new identifier needs separate registry and interoperability review. |
+| §12, Cryptography | The title given for NIST SP 800-208 is not its actual title, *Recommendation for Stateful Hash-Based Signature Schemes* (LMS/HSS and XMSS/XMSS-MT). It is distinct from the stateless SLH-DSA standard, [FIPS 205](https://csrc.nist.gov/pubs/fips/205/final). See the [NIST publication](https://csrc.nist.gov/pubs/sp/800/208/final). |
+| §6.3.1, §6.3.3 (AnchorRecord, Silver example), Appendix E.1–E.3; Annex §7 | The specification requires event signatures, but does not specify their exact input (see existing rows above); the supplied root-signing code covers only the Merkle root. The Silver timestamp example commits the root, not the original signature, batch metadata or signer/key binding. A later forged or substituted signature is not thereby shown to have existed at the original anchor time. Appendix E's optional PQC fields do not resolve coverage, signature-set removal, trusted algorithm-policy selection or renewal of existing evidence. Availability failover is not cryptographic renewal. The surviving assurance depends on actual committed bytes and independently established trust. See [CP-004/007 preparation inputs](../../proposals/integrity-2026-10-24/long-term-evidence-renewal-inputs-2026-12-05.md). |
+
 See the [CP-2026-007 triage draft](../../proposals/v1.2.1-errata-triage-2026-11-10/README.md)
 for candidate classes, dependencies and evidence still needed. Its proposed
 PATCH scope does not pre-classify byte, schema or signing changes as PATCH.
