@@ -1,0 +1,584 @@
+{
+  "cases": {
+    "Migration/anchor-signature-changed": [
+      "FAIL",
+      [
+        "anchor",
+        "link"
+      ],
+      []
+    ],
+    "Migration/approval-changed": [
+      "FAIL",
+      [
+        "chain1",
+        "event0",
+        "innerApproval0",
+        "list",
+        "proof0",
+        "signature0",
+        "tree"
+      ],
+      []
+    ],
+    "Migration/bad-node-length": [
+      "FAIL",
+      [
+        "proof0"
+      ],
+      []
+    ],
+    "Migration/batch-in-mapping": [
+      "FAIL",
+      [
+        "mapping",
+        "plan"
+      ],
+      []
+    ],
+    "Migration/changed-report": [
+      "FAIL",
+      [
+        "link"
+      ],
+      []
+    ],
+    "Migration/complete": [
+      "PASS",
+      [],
+      []
+    ],
+    "Migration/converter-signature-changed": [
+      "FAIL",
+      [
+        "attestation"
+      ],
+      []
+    ],
+    "Migration/duplicate-artifact": [
+      "FAIL",
+      [
+        "archive",
+        "archiveStructure"
+      ],
+      []
+    ],
+    "Migration/duplicate-entry": [
+      "FAIL",
+      [
+        "archive",
+        "archiveStructure",
+        "mapping"
+      ],
+      []
+    ],
+    "Migration/duplicate-event": [
+      "FAIL",
+      [
+        "batch",
+        "chain1",
+        "chain2",
+        "event1",
+        "innerApproval1",
+        "list",
+        "mapping",
+        "origin1",
+        "proof1",
+        "tree"
+      ],
+      []
+    ],
+    "Migration/duplicate-target": [
+      "FAIL",
+      [
+        "mapping",
+        "plan"
+      ],
+      []
+    ],
+    "Migration/event-signature-changed": [
+      "FAIL",
+      [
+        "event0",
+        "list",
+        "signature0"
+      ],
+      []
+    ],
+    "Migration/extra-package-member": [
+      "FAIL",
+      [
+        "event0",
+        "list",
+        "schema"
+      ],
+      []
+    ],
+    "Migration/extra-path": [
+      "FAIL",
+      [
+        "proof0"
+      ],
+      []
+    ],
+    "Migration/failure-and-unknown": [
+      "FAIL",
+      [
+        "anchor",
+        "link"
+      ],
+      [
+        "receipt"
+      ]
+    ],
+    "Migration/misplaced-batch": [
+      "FAIL",
+      [
+        "archive",
+        "archiveStructure",
+        "mapping"
+      ],
+      []
+    ],
+    "Migration/missing-approval": [
+      "UNASSESSED",
+      [],
+      [
+        "approval",
+        "innerApproval0",
+        "innerApproval1",
+        "innerApproval2"
+      ]
+    ],
+    "Migration/missing-converter-authority": [
+      "UNASSESSED",
+      [],
+      [
+        "authority"
+      ]
+    ],
+    "Migration/missing-mapping": [
+      "FAIL",
+      [
+        "mapping",
+        "plan"
+      ],
+      []
+    ],
+    "Migration/missing-predecessor": [
+      "FAIL",
+      [
+        "chain1",
+        "chain2",
+        "event1",
+        "list",
+        "proof1",
+        "schema",
+        "signature1",
+        "tree"
+      ],
+      []
+    ],
+    "Migration/old-as-predecessor": [
+      "FAIL",
+      [
+        "chain0",
+        "chain1",
+        "event0",
+        "list",
+        "proof0",
+        "schema",
+        "signature0",
+        "tree"
+      ],
+      []
+    ],
+    "Migration/order-changed": [
+      "FAIL",
+      [
+        "batch",
+        "chain0",
+        "chain1",
+        "chain2",
+        "event0",
+        "event2",
+        "innerApproval0",
+        "innerApproval2",
+        "list",
+        "mapping",
+        "origin0",
+        "origin2",
+        "proof0",
+        "proof2",
+        "tree"
+      ],
+      []
+    ],
+    "Migration/receipt-missing": [
+      "UNASSESSED",
+      [],
+      [
+        "receipt"
+      ]
+    ],
+    "Migration/receipt-not-final": [
+      "UNASSESSED",
+      [],
+      [
+        "finality"
+      ]
+    ],
+    "Migration/receipt-other-input": [
+      "FAIL",
+      [
+        "input"
+      ],
+      []
+    ],
+    "Migration/receipt-other-target": [
+      "FAIL",
+      [
+        "target"
+      ],
+      []
+    ],
+    "Migration/resigned-bad-iso": [
+      "FAIL",
+      [
+        "chain1",
+        "event0",
+        "list",
+        "proof0",
+        "time0",
+        "tree"
+      ],
+      []
+    ],
+    "Migration/resigned-count": [
+      "FAIL",
+      [
+        "batch",
+        "link",
+        "proof0",
+        "proof1",
+        "proof2"
+      ],
+      []
+    ],
+    "Migration/resigned-first": [
+      "FAIL",
+      [
+        "batch",
+        "link"
+      ],
+      []
+    ],
+    "Migration/resigned-last": [
+      "FAIL",
+      [
+        "batch",
+        "link"
+      ],
+      []
+    ],
+    "Migration/resigned-wrong-output": [
+      "FAIL",
+      [
+        "link",
+        "list"
+      ],
+      []
+    ],
+    "Migration/resigned-wrong-policy": [
+      "FAIL",
+      [
+        "chain1",
+        "event0",
+        "list",
+        "policy0",
+        "proof0",
+        "tree"
+      ],
+      []
+    ],
+    "Migration/short-path": [
+      "FAIL",
+      [
+        "proof0"
+      ],
+      []
+    ],
+    "Migration/source-list-missing": [
+      "UNASSESSED",
+      [],
+      [
+        "archive",
+        "archiveStructure",
+        "mapping"
+      ]
+    ],
+    "Migration/subset": [
+      "UNASSESSED",
+      [],
+      [
+        "fullBatch"
+      ]
+    ],
+    "Migration/time-missing": [
+      "UNASSESSED",
+      [],
+      [
+        "time"
+      ]
+    ],
+    "Migration/unsupported-profile": [
+      "UNASSESSED",
+      [],
+      [
+        "selector"
+      ]
+    ],
+    "Migration/wrong-chain": [
+      "FAIL",
+      [
+        "chain1",
+        "event0",
+        "identity0",
+        "list",
+        "proof0",
+        "signature0",
+        "tree"
+      ],
+      []
+    ],
+    "Migration/wrong-inclusion-index": [
+      "FAIL",
+      [
+        "proof0"
+      ],
+      []
+    ],
+    "Migration/wrong-origin": [
+      "FAIL",
+      [
+        "chain1",
+        "event0",
+        "list",
+        "origin0",
+        "proof0",
+        "schema",
+        "signature0",
+        "tree"
+      ],
+      []
+    ],
+    "Witness3/absent": [
+      "ABSENT",
+      [],
+      []
+    ],
+    "Witness3/bad-signature": [
+      "FAIL",
+      [
+        "signature"
+      ],
+      []
+    ],
+    "Witness3/complete": [
+      "PASS",
+      [],
+      []
+    ],
+    "Witness3/count-as-number": [
+      "FAIL",
+      [
+        "schema"
+      ],
+      []
+    ],
+    "Witness3/different-source": [
+      "FAIL",
+      [
+        "approval",
+        "historical",
+        "recordDigests",
+        "records",
+        "retainedRoot"
+      ],
+      []
+    ],
+    "Witness3/duplicate-artifact": [
+      "FAIL",
+      [
+        "manifest"
+      ],
+      []
+    ],
+    "Witness3/extra-member": [
+      "FAIL",
+      [
+        "schema",
+        "signature",
+        "statement"
+      ],
+      []
+    ],
+    "Witness3/failure-and-unknown": [
+      "FAIL",
+      [
+        "signature"
+      ],
+      [
+        "receipt"
+      ]
+    ],
+    "Witness3/historical-authorization-missing": [
+      "UNASSESSED",
+      [],
+      [
+        "sourceAuthority"
+      ]
+    ],
+    "Witness3/manifest-missing": [
+      "UNASSESSED",
+      [],
+      [
+        "manifest",
+        "recordDigests"
+      ]
+    ],
+    "Witness3/order-changed": [
+      "FAIL",
+      [
+        "manifest",
+        "recordDigests"
+      ],
+      []
+    ],
+    "Witness3/outside-interval": [
+      "FAIL",
+      [
+        "authority"
+      ],
+      []
+    ],
+    "Witness3/receipt-missing": [
+      "UNASSESSED",
+      [],
+      [
+        "receipt"
+      ]
+    ],
+    "Witness3/receipt-not-final": [
+      "UNASSESSED",
+      [],
+      [
+        "finality"
+      ]
+    ],
+    "Witness3/receipt-other-input": [
+      "FAIL",
+      [
+        "input"
+      ],
+      []
+    ],
+    "Witness3/receipt-other-target": [
+      "FAIL",
+      [
+        "target"
+      ],
+      []
+    ],
+    "Witness3/resigned-count": [
+      "FAIL",
+      [
+        "statement"
+      ],
+      []
+    ],
+    "Witness3/resigned-first": [
+      "FAIL",
+      [
+        "statement"
+      ],
+      []
+    ],
+    "Witness3/resigned-key-id": [
+      "FAIL",
+      [
+        "authority",
+        "statement"
+      ],
+      []
+    ],
+    "Witness3/resigned-last": [
+      "FAIL",
+      [
+        "statement"
+      ],
+      []
+    ],
+    "Witness3/resigned-policy": [
+      "FAIL",
+      [
+        "policy",
+        "statement"
+      ],
+      []
+    ],
+    "Witness3/resigned-source-root": [
+      "FAIL",
+      [
+        "retainedRoot",
+        "statement"
+      ],
+      []
+    ],
+    "Witness3/revoked-key": [
+      "FAIL",
+      [
+        "authority"
+      ],
+      []
+    ],
+    "Witness3/source-approval-changed": [
+      "FAIL",
+      [
+        "approval"
+      ],
+      []
+    ],
+    "Witness3/source-policy-missing": [
+      "UNASSESSED",
+      [],
+      [
+        "policy"
+      ]
+    ],
+    "Witness3/time-missing": [
+      "UNASSESSED",
+      [],
+      [
+        "time"
+      ]
+    ],
+    "Witness3/trust-missing": [
+      "UNASSESSED",
+      [],
+      [
+        "authority"
+      ]
+    ]
+  },
+  "positions": 3297,
+  "sizes": 71,
+  "totals": {
+    "ABSENT": 1,
+    "FAIL": 49,
+    "PASS": 2,
+    "UNASSESSED": 15
+  },
+  "transitionLogSHA256": "58ca6f5049dd355097ed300a998dabfabf32576ac2fb1ef28774774b0c3b7e13",
+  "vectorSHA256": "e23e785c04c040c551a47c65d4ad38691b0062145fcf6eb8a15d83e3d5221625"
+}
