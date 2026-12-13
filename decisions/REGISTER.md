@@ -2,11 +2,11 @@
 
 Procedure: [VCP-PROC-001](../CHANGE-CONTROL.md) (interim). "Adopted" has the meaning in §7 of that procedure: an accepted decision record is merged.
 
-The entries below are proposed initial assignments. They take effect with VCP-DR-2026-001. Until then, every listed document keeps its current status: **unadopted**.
+The initial assignments take effect when [VCP-DR-2026-001](VCP-DR-2026-001.md) is merged into `main` with a decision of Accepted. That decision covers VCP-CP-2026-001 only. Each other proposal requires its own decision.
 
 | ID | Title | Source | Proposed class | Status | Decision record |
 |---|---|---|---|---|---|
-| VCP-CP-2026-001 | Interim change-control procedure | [CHANGE-CONTROL.md](../CHANGE-CONTROL.md) | M | Public review in [#26](https://github.com/veritaschain/vcp-spec/issues/26), closes no earlier than 2026-12-08 04:00 UTC | [VCP-DR-2026-001](VCP-DR-2026-001.md) (pending) |
+| VCP-CP-2026-001 | Interim change-control procedure | [CHANGE-CONTROL.md](../CHANGE-CONTROL.md) | M | [Review closed in #26](https://github.com/veritaschain/vcp-spec/issues/26#issuecomment-7555648016) at 2026-12-09 15:12 UTC. Accepted without changes on 2026-12-09 (UTC). Effective on merge of the decision record. | [VCP-DR-2026-001](VCP-DR-2026-001.md) |
 | VCP-CP-2026-002 | Normative precedence: annex, normative text, JSON Schema, examples, translations | [proposals/precedence-2026-11-08/](../proposals/precedence-2026-11-08/README.md) | P | Public review in [#27](https://github.com/veritaschain/vcp-spec/issues/27), closes no earlier than 2026-11-22 04:00 UTC; decision waits for DR-2026-001 | — |
 | VCP-CP-2026-003 | Integrity-layer technical errata notices (Merkle construction, AnchorRecord coverage, exact numbers) | [technical-errata-draft.md](../proposals/integrity-2026-10-24/technical-errata-draft.md), PR #3 | P / S | Draft | — |
 | VCP-CP-2026-004 | Integrity byte contract and migration | [normative-change-draft.md](../proposals/integrity-2026-10-24/normative-change-draft.md), PR #4 | X (with separable M parts) | Draft | — |
