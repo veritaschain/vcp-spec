@@ -191,7 +191,7 @@ answer different questions. Use the following distinctions when reviewing intero
 
 | Question | Reviewed SDK behavior | What is still open for the protocol |
 |---|---|---|
-| How is an odd-sized tree built? | I-1 uses the RFC split rule. A root that matches only the duplicate-node example is reported as `INDETERMINATE` for that check. | Record the precedence decision and how a verifier identifies historical constructions. A matching power-of-two example does not distinguish them. |
+| How is an odd-sized tree built? | I-1 uses the RFC split rule. A root that matches only the duplicate-node example is reported as `INDETERMINATE` for that check. | The precedence rule was adopted on 13 December 2026 ([VCP-DR-2026-002](decisions/VCP-DR-2026-002.md)). It is not yet published in a versioned specification and adopts no Merkle repair. How a verifier identifies historical constructions is still open. A matching power-of-two example does not distinguish them. |
 | What does an event signature cover? | I-5 signs the ASCII lowercase hex of the recomputed EventHash; the root signature instead uses the 32 decoded root bytes. | Select and identify the exact message bytes for each role. The experiment's protected event and anchor statements have different preimages and cannot be used to re-verify historical signatures. |
 | Which Ed25519 public keys does a verifier accept? | I-5 requires a canonical, nonidentity prime-subgroup public key. The experiment's Python guard has a different admission rule and leaves some checks to its backend. | Specify key admission, signature acceptance and handling of an unestablished key independently of the message encoding; cross-language agreement on ordinary signatures alone does not settle these choices. |
 | What does a root signature establish about the batch? | I-6 checks count, endpoint IDs and policy against the supplied events separately; the root signature alone does not bind those fields. | Separate the signed statement, its binding to the supplied records, and an independently verified external receipt. A signed statement does not on its own prove collection completeness. |
@@ -200,9 +200,16 @@ For a review, identify the selected rule set and code revision alongside each
 result. The candidate publishes [fixed byte examples](proposals/integrity-2026-10-24/byte-contract-candidate-v0/data/vectors.json)
 and [indexed tree examples](proposals/integrity-2026-10-24/byte-contract-candidate-v0/data/merkle-vectors.jsonl);
 these are first-party research fixtures, not a VCP v1.2 conformance suite.
-The [proposal register](decisions/REGISTER.md) tracks precedence (CP-002),
-errata (CP-003), the byte contract and migration (CP-004). Preserve existing
-signed bytes and release tags while these decisions are pending.
+The [proposal register](decisions/REGISTER.md) records the status of every
+proposal. As of 13 December 2026, two decisions are recorded: the interim
+change-control procedure ([VCP-PROC-001](CHANGE-CONTROL.md)) is in effect
+([VCP-DR-2026-001](decisions/VCP-DR-2026-001.md)), and the precedence rule
+(CP-002) is adopted ([VCP-DR-2026-002](decisions/VCP-DR-2026-002.md)). Neither
+decision changes a v1.2 file or the `v1.2.0` tag. The errata notices (CP-003),
+the optional detached witness (CP-008) and the versioned event commitments and
+migration (CP-009) are under public review and unadopted; CP-008 and CP-009
+were split from the byte contract and migration draft (CP-004). Preserve
+existing signed bytes and release tags.
 
 The 2026-10-09 consistency correction changes pre-GA ERASURE encoding and
 registers the Annex system events. It is not technically identical to RC1.
@@ -395,6 +402,21 @@ We welcome:
 - Proposals for future versions or domain profiles
 
 Please open an Issue or Pull Request to contribute.
+
+Changes to normative VCP artifacts follow the interim change-control procedure,
+[VCP-PROC-001](CHANGE-CONTROL.md). It has been in effect since 13 December 2026,
+when its decision record, [VCP-DR-2026-001](decisions/VCP-DR-2026-001.md), was
+merged. The [register](decisions/REGISTER.md) lists each proposal, its class and
+its status. The header of `CHANGE-CONTROL.md` still reads "Proposed": the file
+is kept byte-identical to the text that was reviewed and accepted (SHA-256
+`0613dbe62f99172ac11c2cae0ffb689547ebd42ee32fe6d5ca7c3e62957e9cce`), and the
+decision record states its status.
+
+The decisions recorded so far were made by the sole Editor, who is affiliated
+with VeritasChain Co., Ltd., after public reviews that received no comments. No
+independent reviewer was recorded, and no independent appeals body exists. Under
+§8 of the procedure, anyone may request reconsideration within 30 days after a
+decision record is merged.
 
 ---
 
