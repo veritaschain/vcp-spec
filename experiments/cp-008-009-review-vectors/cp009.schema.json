@@ -1,0 +1,599 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CP-009 local test profile ONLY, unadopted",
+  "$comment": "Exact integer bounds, ordering, digest bindings, key authority, ISO agreement and signatures require semantic checks.",
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+    },
+    "signature": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9+/]{85}[AQgw]==(?![\\s\\S])"
+    },
+    "ns": {
+      "type": "string",
+      "pattern": "^(?:0|[1-9][0-9]{0,18})(?![\\s\\S])"
+    },
+    "count": {
+      "type": "string",
+      "pattern": "^[1-9][0-9]{0,9}(?![\\s\\S])"
+    },
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "Role",
+        "ArtifactID",
+        "Digest"
+      ],
+      "properties": {
+        "Role": {
+          "$ref": "#/$defs/id"
+        },
+        "ArtifactID": {
+          "$ref": "#/$defs/id"
+        },
+        "Digest": {
+          "$ref": "#/$defs/digest"
+        }
+      }
+    },
+    "policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "PolicyID",
+        "PolicyVersion",
+        "PolicyDigest"
+      ],
+      "properties": {
+        "PolicyID": {
+          "$ref": "#/$defs/id"
+        },
+        "PolicyVersion": {
+          "$ref": "#/$defs/id"
+        },
+        "PolicyDigest": {
+          "$ref": "#/$defs/digest"
+        }
+      }
+    },
+    "Header": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ActorID",
+        "ChainID",
+        "EventID",
+        "EventType",
+        "TimestampInt",
+        "TimestampISO",
+        "PolicyID"
+      ],
+      "properties": {
+        "ActorID": {
+          "$ref": "#/$defs/id"
+        },
+        "ChainID": {
+          "$ref": "#/$defs/id"
+        },
+        "EventID": {
+          "$ref": "#/$defs/id"
+        },
+        "EventType": {
+          "const": "LAB"
+        },
+        "TimestampInt": {
+          "$ref": "#/$defs/ns"
+        },
+        "TimestampISO": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{9}Z(?![\\s\\S])"
+        },
+        "PolicyID": {
+          "$ref": "#/$defs/id"
+        }
+      }
+    },
+    "Payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "Price",
+        "Label",
+        "Approval"
+      ],
+      "properties": {
+        "Price": {
+          "type": "string",
+          "pattern": "^[0-9]+(?:\\.[0-9]+)?(?![\\s\\S])"
+        },
+        "Label": {
+          "$ref": "#/$defs/id"
+        },
+        "Approval": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/signature"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "Origin": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "Kind"
+          ],
+          "properties": {
+            "Kind": {
+              "const": "capture"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "Kind",
+            "PlanDigest",
+            "SourceEntryID"
+          ],
+          "properties": {
+            "Kind": {
+              "const": "derived"
+            },
+            "PlanDigest": {
+              "$ref": "#/$defs/digest"
+            },
+            "SourceEntryID": {
+              "$ref": "#/$defs/id"
+            }
+          }
+        }
+      ]
+    },
+    "Entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "EntryID",
+        "Artifacts"
+      ],
+      "properties": {
+        "EntryID": {
+          "$ref": "#/$defs/id"
+        },
+        "Artifacts": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/artifact"
+          }
+        }
+      }
+    },
+    "Plan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "SourceDigest",
+        "SourceContractID",
+        "ContractID",
+        "SchemaDigest",
+        "RegistrationPolicyBinding",
+        "NumericPolicyBinding",
+        "RuleDigest",
+        "ChainID",
+        "Mapping"
+      ],
+      "properties": {
+        "SourceDigest": {
+          "$ref": "#/$defs/digest"
+        },
+        "SourceContractID": {
+          "$ref": "#/$defs/id"
+        },
+        "ContractID": {
+          "const": "VCP-CP009-EVENT-1"
+        },
+        "SchemaDigest": {
+          "$ref": "#/$defs/digest"
+        },
+        "RegistrationPolicyBinding": {
+          "$ref": "#/$defs/policy"
+        },
+        "NumericPolicyBinding": {
+          "$ref": "#/$defs/policy"
+        },
+        "RuleDigest": {
+          "$ref": "#/$defs/digest"
+        },
+        "ChainID": {
+          "$ref": "#/$defs/id"
+        },
+        "Mapping": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "SourceEntryID",
+              "EventID"
+            ],
+            "properties": {
+              "SourceEntryID": {
+                "$ref": "#/$defs/id"
+              },
+              "EventID": {
+                "$ref": "#/$defs/id"
+              }
+            }
+          }
+        }
+      }
+    },
+    "Commitment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ContractID",
+        "SchemaDigest",
+        "Header",
+        "Payload",
+        "PolicyIdentification",
+        "RegistrationPolicyBinding",
+        "NumericPolicyBinding",
+        "Origin",
+        "ChainMode",
+        "PreviousEventHash"
+      ],
+      "properties": {
+        "ContractID": {
+          "const": "VCP-CP009-EVENT-1"
+        },
+        "SchemaDigest": {
+          "$ref": "#/$defs/digest"
+        },
+        "Header": {
+          "$ref": "#/$defs/Header"
+        },
+        "Payload": {
+          "$ref": "#/$defs/Payload"
+        },
+        "PolicyIdentification": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "PolicyID"
+              ],
+              "properties": {
+                "PolicyID": {
+                  "$ref": "#/$defs/id"
+                }
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "RegistrationPolicyBinding": {
+          "$ref": "#/$defs/policy"
+        },
+        "NumericPolicyBinding": {
+          "$ref": "#/$defs/policy"
+        },
+        "Origin": {
+          "$ref": "#/$defs/Origin"
+        },
+        "ChainMode": {
+          "enum": [
+            "start",
+            "none",
+            "linked"
+          ]
+        },
+        "PreviousEventHash": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/digest"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "ChainMode": {
+                "const": "linked"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "PreviousEventHash": {
+                "$ref": "#/$defs/digest"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "PreviousEventHash": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "Statement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ContractID",
+        "EventHash",
+        "ActorID",
+        "ChainID",
+        "EventID",
+        "KeyID"
+      ],
+      "properties": {
+        "ContractID": {
+          "const": "VCP-CP009-EVENT-1"
+        },
+        "EventHash": {
+          "$ref": "#/$defs/digest"
+        },
+        "ActorID": {
+          "$ref": "#/$defs/id"
+        },
+        "ChainID": {
+          "$ref": "#/$defs/id"
+        },
+        "EventID": {
+          "$ref": "#/$defs/id"
+        },
+        "KeyID": {
+          "$ref": "#/$defs/id"
+        }
+      }
+    },
+    "Package": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "EventCommitment",
+        "EventStatement",
+        "Signature"
+      ],
+      "properties": {
+        "EventCommitment": {
+          "$ref": "#/$defs/Commitment"
+        },
+        "EventStatement": {
+          "$ref": "#/$defs/Statement"
+        },
+        "Signature": {
+          "$ref": "#/$defs/signature"
+        }
+      }
+    },
+    "Anchor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ContractID",
+        "BatchID",
+        "ActorID",
+        "ChainID",
+        "KeyID",
+        "MerkleRoot",
+        "EventCount",
+        "FirstEventID",
+        "LastEventID",
+        "OutputDigest",
+        "RegistrationPolicyBinding",
+        "NumericPolicyBinding",
+        "RecordedAtNs",
+        "TargetID"
+      ],
+      "properties": {
+        "ContractID": {
+          "const": "VCP-CP009-EVENT-1"
+        },
+        "BatchID": {
+          "$ref": "#/$defs/id"
+        },
+        "ActorID": {
+          "$ref": "#/$defs/id"
+        },
+        "ChainID": {
+          "$ref": "#/$defs/id"
+        },
+        "KeyID": {
+          "$ref": "#/$defs/id"
+        },
+        "MerkleRoot": {
+          "$ref": "#/$defs/digest"
+        },
+        "EventCount": {
+          "$ref": "#/$defs/count"
+        },
+        "FirstEventID": {
+          "$ref": "#/$defs/id"
+        },
+        "LastEventID": {
+          "$ref": "#/$defs/id"
+        },
+        "OutputDigest": {
+          "$ref": "#/$defs/digest"
+        },
+        "RegistrationPolicyBinding": {
+          "$ref": "#/$defs/policy"
+        },
+        "NumericPolicyBinding": {
+          "$ref": "#/$defs/policy"
+        },
+        "RecordedAtNs": {
+          "$ref": "#/$defs/ns"
+        },
+        "TargetID": {
+          "$ref": "#/$defs/id"
+        }
+      }
+    },
+    "Envelope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "AnchorStatement",
+        "Signature"
+      ],
+      "properties": {
+        "AnchorStatement": {
+          "$ref": "#/$defs/Anchor"
+        },
+        "Signature": {
+          "$ref": "#/$defs/signature"
+        }
+      }
+    },
+    "Migration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ContractID",
+        "SourceDigest",
+        "PlanDigest",
+        "OutputDigest",
+        "AnchorInputDigest",
+        "ConverterID",
+        "KeyID",
+        "ClaimedAtNs",
+        "ReportDigest"
+      ],
+      "properties": {
+        "ContractID": {
+          "const": "VCP-CP009-EVENT-1"
+        },
+        "SourceDigest": {
+          "$ref": "#/$defs/digest"
+        },
+        "PlanDigest": {
+          "$ref": "#/$defs/digest"
+        },
+        "OutputDigest": {
+          "$ref": "#/$defs/digest"
+        },
+        "AnchorInputDigest": {
+          "$ref": "#/$defs/digest"
+        },
+        "ConverterID": {
+          "$ref": "#/$defs/id"
+        },
+        "KeyID": {
+          "$ref": "#/$defs/id"
+        },
+        "ClaimedAtNs": {
+          "$ref": "#/$defs/ns"
+        },
+        "ReportDigest": {
+          "$ref": "#/$defs/digest"
+        }
+      }
+    },
+    "Attestation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "MigrationStatement",
+        "Signature"
+      ],
+      "properties": {
+        "MigrationStatement": {
+          "$ref": "#/$defs/Migration"
+        },
+        "Signature": {
+          "$ref": "#/$defs/signature"
+        }
+      }
+    }
+  },
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "Packages",
+        "AnchorEnvelope"
+      ],
+      "properties": {
+        "Packages": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/Package"
+          }
+        },
+        "AnchorEnvelope": {
+          "$ref": "#/$defs/Envelope"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "Packages",
+        "AnchorEnvelope",
+        "SourceManifest",
+        "DerivationPlan",
+        "Attestation"
+      ],
+      "properties": {
+        "Packages": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/Package"
+          }
+        },
+        "AnchorEnvelope": {
+          "$ref": "#/$defs/Envelope"
+        },
+        "SourceManifest": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/Entry"
+          }
+        },
+        "DerivationPlan": {
+          "$ref": "#/$defs/Plan"
+        },
+        "Attestation": {
+          "$ref": "#/$defs/Attestation"
+        }
+      }
+    }
+  ]
+}

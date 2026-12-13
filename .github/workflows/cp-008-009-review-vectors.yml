@@ -1,0 +1,53 @@
+name: CP-008 and CP-009 review vectors
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/cp-008-009-review-vectors.yml'
+      - 'experiments/cp-008-009-review-vectors/**'
+      - 'proposals/integrity-split-2026-12-13/VCP-CP-2026-008.md'
+      - 'proposals/integrity-split-2026-12-13/VCP-CP-2026-009.md'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/cp-008-009-review-vectors.yml'
+      - 'experiments/cp-008-009-review-vectors/**'
+      - 'proposals/integrity-split-2026-12-13/VCP-CP-2026-008.md'
+      - 'proposals/integrity-split-2026-12-13/VCP-CP-2026-009.md'
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    name: Compare Python and Node.js review results
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+        working-directory: experiments/cp-008-009-review-vectors
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Check frozen inputs and install Python dependencies
+        run: |
+          sha256sum --check SHA256SUMS
+          python -m pip install --disable-pip-version-check --only-binary=:all: -r requirements.txt
+      - name: Reproduce the Python report
+        run: python -B verify.py --report > "$RUNNER_TEMP/python.json"
+      - name: Reproduce the Node.js report
+        run: node verify.mjs --report > "$RUNNER_TEMP/node.json"
+      - name: Compare both reports with each other and the expected results
+        run: |
+          cmp "$RUNNER_TEMP/python.json" "$RUNNER_TEMP/node.json"
+          cmp results.json "$RUNNER_TEMP/python.json"
+          tail -n 11 "$RUNNER_TEMP/python.json"
