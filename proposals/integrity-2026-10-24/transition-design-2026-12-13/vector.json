@@ -1,0 +1,188 @@
+{
+  "anchor": {
+    "body": {
+      "batch": "new-7",
+      "chain": "new-1",
+      "claimedAtNs": "1797120001000000000",
+      "contract": "toy-X",
+      "count": "3",
+      "first": "new-a",
+      "key": "anchor",
+      "last": "new-c",
+      "output": "4a40f6531ce2442c341ff2aab468d3afc85e2120df4436ba9997c2d17aa3eead",
+      "policies": {
+        "numeric": "950747aa46537921e81705c62570c5e4ecab1c5dc230df42676fd6965af02c20",
+        "registration": "848ca52a03666bd45130f9226d027b660c72b87da9ab48eef45b2d1c8306f47d"
+      },
+      "root": "1b72e8af225a626895d1c681c0a5486200be4c34de2113f395420fe6f692a4e8",
+      "target": "service-X",
+      "tree": "toy-6962"
+    },
+    "signature": "XX+DLRk6Dw0y8eLYLo3kVfeG0r5ZU0xEHaLEQtLeiLYmp0Pv3k/UpmQe2UM5AjBvI1gLdr3k6Y90A2tXc7xCDg=="
+  },
+  "attestation": {
+    "body": {
+      "anchorInput": "8ec7759acfbf6b94ab5cf631297933d8b693d1994355bd76ad5176d8c0c9d1b9",
+      "count": "3",
+      "key": "converter",
+      "output": "4a40f6531ce2442c341ff2aab468d3afc85e2120df4436ba9997c2d17aa3eead",
+      "plan": "3053faa46d7f4607c5b27a8d98f7f973a2f15ddb4d8d77283a75dbef170e1dd9",
+      "root": "1b72e8af225a626895d1c681c0a5486200be4c34de2113f395420fe6f692a4e8",
+      "source": "cdcb7f01f0793b68eebc27de24913ee5379e1ffcf77ea067a192ebac9872d894"
+    },
+    "signature": "Cuv6Y9XS1Son3gXpXRtAhDrglFuickM9r6amisfDbkHT6jjLpkdnFgy2SH38neLqqXtEofVvwtfsvVEkxs2/AA=="
+  },
+  "events": [
+    {
+      "event": {
+        "chain": "new-1",
+        "contract": "toy-X",
+        "id": "new-a",
+        "iso": "2026-10-09T00:00:00.000000000Z",
+        "mode": "start",
+        "ns": "1791504000000000000",
+        "origin": {
+          "entry": "a",
+          "kind": "derived",
+          "plan": "3053faa46d7f4607c5b27a8d98f7f973a2f15ddb4d8d77283a75dbef170e1dd9"
+        },
+        "policies": {
+          "numeric": "950747aa46537921e81705c62570c5e4ecab1c5dc230df42676fd6965af02c20",
+          "registration": "848ca52a03666bd45130f9226d027b660c72b87da9ab48eef45b2d1c8306f47d"
+        },
+        "previous": null,
+        "price": "10.00"
+      },
+      "proof": {
+        "body": {
+          "contract": "toy-X",
+          "event": "fe9639bf515c880f63af72d890bd2e3750e2b995f152a05af62cc79292e4c304",
+          "id": "new-a",
+          "key": "producer"
+        },
+        "signature": "UhEGeDMxfJj/eqwT910xNHeJbK/0ZhRP0YujIS2Z/xaSpwg+IV3VIQLJCnPH4R5KtOustRzOnQzp8vH1XRS7AQ=="
+      }
+    },
+    {
+      "event": {
+        "chain": "new-1",
+        "contract": "toy-X",
+        "id": "new-b",
+        "iso": "2026-10-09T00:00:00.000000001Z",
+        "mode": "linked",
+        "ns": "1791504000000000001",
+        "origin": {
+          "entry": "b",
+          "kind": "derived",
+          "plan": "3053faa46d7f4607c5b27a8d98f7f973a2f15ddb4d8d77283a75dbef170e1dd9"
+        },
+        "policies": {
+          "numeric": "950747aa46537921e81705c62570c5e4ecab1c5dc230df42676fd6965af02c20",
+          "registration": "848ca52a03666bd45130f9226d027b660c72b87da9ab48eef45b2d1c8306f47d"
+        },
+        "previous": "fe9639bf515c880f63af72d890bd2e3750e2b995f152a05af62cc79292e4c304",
+        "price": "10.0"
+      },
+      "proof": {
+        "body": {
+          "contract": "toy-X",
+          "event": "3e486b0cf8f04ac83a66012f6abdf0c9dd10b64ead09b8e8f7a9d72f88831dc5",
+          "id": "new-b",
+          "key": "producer"
+        },
+        "signature": "8mA8UYmb3fx/iNZeIi1EiNYm2kFonI3GS1GtuFTz24m95LfLhMA4eyFCtEspprhE9IYJcJ8+V1UeKBpYBiwEAw=="
+      }
+    },
+    {
+      "event": {
+        "chain": "new-1",
+        "contract": "toy-X",
+        "id": "new-c",
+        "iso": "2026-10-09T00:00:00.000000256Z",
+        "mode": "linked",
+        "ns": "1791504000000000256",
+        "origin": {
+          "entry": "c",
+          "kind": "derived",
+          "plan": "3053faa46d7f4607c5b27a8d98f7f973a2f15ddb4d8d77283a75dbef170e1dd9"
+        },
+        "policies": {
+          "numeric": "950747aa46537921e81705c62570c5e4ecab1c5dc230df42676fd6965af02c20",
+          "registration": "848ca52a03666bd45130f9226d027b660c72b87da9ab48eef45b2d1c8306f47d"
+        },
+        "previous": "3e486b0cf8f04ac83a66012f6abdf0c9dd10b64ead09b8e8f7a9d72f88831dc5",
+        "price": "0.01"
+      },
+      "proof": {
+        "body": {
+          "contract": "toy-X",
+          "event": "b6f7f575c00e50e44d01247ab68fb65b65faef113c0aa66806a6d6c71428958b",
+          "id": "new-c",
+          "key": "producer"
+        },
+        "signature": "jzSDidY8NapfpUPr1v3dNxGVPpIF2+xWs8bgYaJSRQn+PDi72unLHQgeHcm+hAruDrE33Og7Z7h+dnKm8f9GAw=="
+      }
+    }
+  ],
+  "externalInput": "598768cad79f88fd0472e0d257fd8867de3ff4a691185a2fa89c2cfd07d8b17e",
+  "plan": {
+    "chain": "new-1",
+    "map": [
+      [
+        "a",
+        "new-a"
+      ],
+      [
+        "b",
+        "new-b"
+      ],
+      [
+        "c",
+        "new-c"
+      ]
+    ],
+    "policies": {
+      "numeric": "950747aa46537921e81705c62570c5e4ecab1c5dc230df42676fd6965af02c20",
+      "registration": "848ca52a03666bd45130f9226d027b660c72b87da9ab48eef45b2d1c8306f47d"
+    },
+    "rules": "f2fc6cac1272552d20e02ea7bdb20b9d4b569168515082b736490b5cce842bd1",
+    "source": "cdcb7f01f0793b68eebc27de24913ee5379e1ffcf77ea067a192ebac9872d894",
+    "sourceContract": "toy-source",
+    "targetContract": "toy-X"
+  },
+  "sourceList": [
+    {
+      "bytes": "e11609d396b8de3dc87a0180a81e6764e4730a666ffcd9af606e3152c0a7397f",
+      "id": "a",
+      "signatureBytes": "ba5385c5c86a32728db3ace3d6c0078b025a388da23ec4fb6f00a0c9c667d482"
+    },
+    {
+      "bytes": "d6842b6b65c543f15d261e45eea4496a2ea74782cd0b4b5dab93fa552413670f",
+      "id": "b",
+      "signatureBytes": "5c8b83894eca03807fdd56b8c3c47e8f1fbda1d6127244d17f1367363e34df6e"
+    },
+    {
+      "bytes": "6fc35c1d5516c11e98767dccfcd9ef117982eeb52b3d4899e347bd5d230bbebf",
+      "id": "c",
+      "signatureBytes": "2cbf1fbf6d6d0e5d365b423d472235116b8bfc4840ee4480b555f14d6b12c774"
+    }
+  ],
+  "witness": {
+    "body": {
+      "batch": "old-7",
+      "claimedAtNs": "1797120000000000000",
+      "contract": "toy-M",
+      "count": "3",
+      "first": "a",
+      "key": "witness",
+      "last": "c",
+      "policy": "848ca52a03666bd45130f9226d027b660c72b87da9ab48eef45b2d1c8306f47d",
+      "root": "8972c9f90b93572845458665233671564b163179a1db1b6fa47c9dbfdd63d423",
+      "source": "cdcb7f01f0793b68eebc27de24913ee5379e1ffcf77ea067a192ebac9872d894",
+      "sourceContract": "toy-source",
+      "target": "service-A",
+      "tree": "toy-6962"
+    },
+    "signature": "kBCxFSHvIg2P6TUyblf3jHfmhyoxxv/WY4QpwAOSZb98faAN9rEuksTnVfA/pfgkPObqv5IPOh5bsI9MFqc/Bg=="
+  }
+}
