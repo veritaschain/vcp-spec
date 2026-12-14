@@ -1,5 +1,7 @@
 # Candidate experiment cases
 
+> **14 December 2026.** A [two-case comparison with an external Receipt reader](replay/two-case-comparison-2026-12-14.md) reproduced inclusion in CX-09 and a stop at key lookup in CX-10. External replay of the full 22-case corpus remains open.
+
 > **Supplemental execution, 30 November 2026 (JST):** The remaining 15 case IDs now have 24 bounded synthetic assessments. Both Python and Go reports matched the separately committed oracle; the original seven cases/eight assessments also reproduced the recorded outputs. See [the dated result record](replay/additional/observations-2026-11-30.md) and [CI run 46343152538](https://github.com/veritaschain/vcp-spec/actions/runs/46343152538). The earlier statements about 15 unexecuted cases describe the 27 November baseline, not the current draft branch. No independent implementation, normative adoption or full SCITT/VCP conformance is established.
 
 
@@ -20,7 +22,7 @@ unassessed after verifying inclusion. CX-22 checks the unresolved choice between
 two authenticated epochs before verifying either candidate rule; it does not
 exercise a comparison of their cryptographic outcomes. Both implementations
 were run by VSO under the fixture's restricted encoding and trust assumptions.
-Independent external reproduction remains outstanding and [#37](https://github.com/veritaschain/vcp-spec/issues/37)
+External reproduction of the full corpus remains outstanding and [#37](https://github.com/veritaschain/vcp-spec/issues/37)
 stays open.
 
 | ID | Controlled case | Expected result under the candidate | Basis / prior case |

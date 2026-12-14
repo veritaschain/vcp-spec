@@ -1,5 +1,7 @@
 # SCITT-VCP Receipt verification context: candidate for review
 
+> **14 December 2026.** A [two-case comparison with an external Receipt reader](replay/two-case-comparison-2026-12-14.md) reproduced inclusion in CX-09 and a stop at key lookup in CX-10. External replay of the full 22-case corpus remains open.
+
 > **Supplemental execution, 30 November 2026 (JST):** The remaining 15 case IDs now have 24 bounded synthetic assessments. Both Python and Go reports matched the separately committed oracle; the original seven cases/eight assessments also reproduced the recorded outputs. See [the dated result record](replay/additional/observations-2026-11-30.md) and [CI run 46343152538](https://github.com/veritaschain/vcp-spec/actions/runs/46343152538). The earlier statements about 15 unexecuted cases describe the 27 November baseline, not the current draft branch. No independent implementation, normative adoption or full SCITT/VCP conformance is established.
 
 
@@ -214,7 +216,7 @@ profile claims.
 The next comparison should cover the remaining cases, the compatibility of
 both entry rules with historic services and encoding variants, and the
 alternative Receipt extension. The recorded runs are first-party research
-using off-the-shelf libraries. Independent external reproduction and a
+using off-the-shelf libraries. External replay of all 22 cases and a
 full-profile interoperability assessment remain outstanding.
 
 The immediate review questions are whether A1 is the right first comparison,
