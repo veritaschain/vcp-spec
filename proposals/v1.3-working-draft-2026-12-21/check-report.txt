@@ -28,7 +28,7 @@ PASS heading present: ### Appendix G
 PASS heading present: ### Appendix H
 PASS TOC anchors resolve — []
 INFO section refs not found in draft/annex/v1.0 headings (external documents expected): ['2.1.1', '2.1.3']
-INFO diff vs v1.2: +599 / -160 lines; draft 2158 lines, base 1718 lines
+INFO diff vs v1.2: +599 / -160 lines; draft 2157 lines, base 1718 lines
 INFO added lines containing watched terms:
    …| W-05 | Legal scope and non-guarantee statement (VAP v1.2 §1.6, verbatim) | P | **CANDIDATE** — n
    …| W-12 | CAB wording ("accredited" becomes "registered") with the current-state disclosure 

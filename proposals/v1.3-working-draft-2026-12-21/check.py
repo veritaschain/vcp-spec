@@ -221,7 +221,7 @@ print("INFO section refs not found in draft/annex/v1.0 headings (external docume
 # 7. wording scan on added lines only
 added = [l[2:] for l in difflib.ndiff(base.split("\n"), lines) if l.startswith("+ ")]
 removed = [l[2:] for l in difflib.ndiff(base.split("\n"), lines) if l.startswith("- ")]
-print(f"INFO diff vs v1.2: +{len(added)} / -{len(removed)} lines; draft {len(lines)} lines, base {len(base.splitlines())} lines")
+print(f"INFO diff vs v1.2: +{len(added)} / -{len(removed)} lines; draft {len(d.splitlines())} lines, base {len(base.splitlines())} lines")
 terms = r"immutab|tamper-proof|tamperproof|guarantee|prevent|real-time|realtime|non-profit|nonprofit|independent standards|ensur|prove[sd]? |provabl|world.s first|accredit|production.ready"
 print("INFO added lines containing watched terms:")
 for l in added:

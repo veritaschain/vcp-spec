@@ -74,11 +74,11 @@ one first-party comment of 13 December 2026. No comment from outside VeritasChai
 
 | File | SHA-256 | Purpose |
 |---|---|---|
-| `VCP-Specification-v1_3_en_WD1.md` | `fa16d894db648cfec8d6a4ddad5f9353443868e19ac005aec65a26bbc54362d2` | The working draft (130,158 bytes, 2,158 lines) |
+| `VCP-Specification-v1_3_en_WD1.md` | `fa16d894db648cfec8d6a4ddad5f9353443868e19ac005aec65a26bbc54362d2` | The working draft (130,158 bytes, 2,157 lines) |
 | `build.py` | `668a7794c0905fbb804292c6648e91512c36299ddd6dc02e7854ecf9296a07b0` | Builds the draft from the baseline with exact-match replacements; an edit that does not match fails the build |
-| `check.py` | `abfb11d7c49ba03505534a2421b4578a4d4b1e5cb4c3bbe0ed4a6c24ecdebbc8` | Checks the draft against pinned sources and vectors |
-| `check-report.txt` | `553c555b63a1bb9f61b9266958f37cb33a4de455fa2db69e1703d764096c4491` | Output of `check.py`: 29 checks passed, 0 failed |
-| `v1.2-to-v1.3-WD1.diff` | `d896aae2f8bfafb44a1039d6fc7c1dfe685c79ede7e048375c750fcd71a2d4c9` | Unified diff from the baseline (+599 / −160 lines) |
+| `check.py` | `dc2ed31d203c46262bb37af672bfb5ade5389361e1ff8e980745c1d96f88e38b` | Checks the draft against pinned sources and vectors |
+| `check-report.txt` | `76125bdb2c0259f44cffe22d1ad8325e654340046df0941018765c64d3a3fad6` | Output of `check.py`: 29 checks passed, 0 failed |
+| `v1.2-to-v1.3-WD1.diff` | `d896aae2f8bfafb44a1039d6fc7c1dfe685c79ede7e048375c750fcd71a2d4c9` | Unified diff from the baseline, made with GNU `diff -u` (+600 / −161 lines; `check.py` counts +599 / −160 with a different algorithm) |
 
 ## Reproducing the draft and the checks
 
