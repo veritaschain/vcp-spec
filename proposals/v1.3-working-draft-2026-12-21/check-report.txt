@@ -1,0 +1,83 @@
+PASS precedence clause digest — 765 bytes
+PASS VAP §1.6 statement present verbatim
+PASS Appendix G = pinned CP-008 §§1–4 (headings only differ) — 47 lines, 4 differing
+PASS located ordered event digests in vectors.json — vectors.json events[*].event_hash, 129 events
+PASS roots equal repository RFC 6962 vectors — 68 tree sizes: [1, 2, 3]…129
+PASS audit paths equal vectors and verify — 2529 paths
+PASS matches independent reference, sizes 1–200
+PASS known answer: single empty leaf
+PASS known answer: CT reference tree of 8 leaves
+PASS inclusion check: all valid proofs pass; surplus, missing, wrong leaf, out-of-range fail (sizes 1–64)
+PASS 8 events presented as 6: indices 0–3 pass, 4–5 fail (as in CP-003 §4) — [True, True, True, True, False, False]
+PASS legacy root differs at sizes 3,5,6,7,9–15 of 1–16 — [3, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15]
+PASS legacy: [e0,e1,e2] and [e0,e1,e2,e2] share a root
+PASS legacy path generator: 19 of 136 paths fail against its own root — 19/136
+PASS Appendix H code equals v1.2 example code
+PASS §3.2.1 pair agrees
+PASS §6.3.2 pair agrees
+PASS §6.3.2 integer not binary64-exact
+PASS old §3.2.1 value reads 2024-12-30T01:00:00Z as microseconds
+PASS code fences balanced — 72
+PASS table rows have consistent column counts — []
+PASS heading present: ### 1.7 Precedence
+PASS heading present: ### 1.8 Legal Scope
+PASS heading present: ### 1.9 Document Structure
+PASS heading present: ### 6.5 Optional Detached Witness
+PASS heading present: ### 10.6 Migration from v1.2 to v1.3
+PASS heading present: ### Appendix G
+PASS heading present: ### Appendix H
+PASS TOC anchors resolve — []
+INFO section refs not found in draft/annex/v1.0 headings (external documents expected): ['2.1.1', '2.1.3']
+INFO diff vs v1.2: +599 / -160 lines; draft 2158 lines, base 1718 lines
+INFO added lines containing watched terms:
+   …| W-05 | Legal scope and non-guarantee statement (VAP v1.2 §1.6, verbatim) | P | **CANDIDATE** — n
+   …| W-12 | CAB wording ("accredited" becomes "registered") with the current-state disclosure 
+   …-CP-2026-007 A-3]** The v1.2 sentence "Full backward compatibility is guaranteed within the v1.x series." is withdrawn. Historical v1.0, v1
+   …### 1.8 Legal Scope and Non-Guarantee Statement (NEW in v1.3)
+   …oth parties and compromise of the external anchors. VCP-XREF does not prevent disputes, and the evidential weight of the records is for c
+   …> **[W-11 · CANDIDATE · Class P]** v1.2 wording "Guarantee", "Prevent payout disputes" and "KEY GUARANTEE … non-repudi
+   …> **[W-11 · CANDIDATE · Class P]** v1.2 wording "Guarantee", "Prevent payout disputes" and "KEY GUARANTEE … non-repudiable eviden
+   …ass P]** v1.2 wording "Guarantee", "Prevent payout disputes" and "KEY GUARANTEE … non-repudiable evidence" replaced as recorded in the v1.2
+   …ce criteria, see: **VSO-CAB-REQ-001** (published under the title "CAB Accreditation Requirements"; VSO approval of a CAB is not accreditat
+   … title "CAB Accreditation Requirements"; VSO approval of a CAB is not accreditation in the ISO/IEC 17000 sense, see §9.2)
+   …> **[W-12 · CANDIDATE · Class P]** v1.2 described CABs as "VSO-accredited". VSO approval of a CAB is not accreditation in the ISO/I
+   …v1.2 described CABs as "VSO-accredited". VSO approval of a CAB is not accreditation in the ISO/IEC 17000 sense (v1.2 known issues, 2026-10
+   … cannot confer an earlier signature, external timestamp, completeness guarantee or missing authorization on a source. Preserve original evi
+INFO removed lines containing RFC 2119 key words:
+   - **GA consistency correction — 2026-10-09:** The canonical ERASURE wire format and validator contract changed from the untagged RC / pre-GA artifacts (Annex §3.4.3). Claim
+   - > | **Chain continuity** | PrevHash OPTIONAL | No real-time gap detection unless enabled |
+   - │  Note: PrevHash provides real-time detection (OPTIONAL in v1.1)    │
+   - PrevHash-based hash chaining was REQUIRED in v1.0 to prioritize real-time, in-process tamper detection. This remains a valid and valuable integrity mechanism.
+   - In v1.1, PrevHash is OPTIONAL because equivalent or stronger integrity guarantees can be achieved through Merkle-based collection integrity (Layer 2) combined with mandat
+   - Implementations that benefit from real-time tamper detection (e.g., HFT systems) SHOULD continue to use PrevHash.
+   - Implementations MAY include PrevHash to create a hash chain for real-time tamper detection.
+   -     OPTIONAL: Use when real-time tamper detection is desired
+   - **MANDATORY**: Merkle tree construction MUST follow RFC 6962 to prevent second preimage attacks:
+   -     REQUIRED for all VCP implementations
+   -     REQUIRED for all VCP implementations
+   -     REQUIRED for verification
+   - > **NOTE on Quantum Resistance**: Post-quantum mechanisms are OPTIONAL and intended for experimental or high-assurance deployments. DILITHIUM2 and FALCON512 are reserved 
+   - > **NOTE on HCH-002**: While PrevHash is OPTIONAL in v1.1, implementations targeting regulatory use cases (MiFID II RTS 25, SEC CAT Rule 613) SHOULD enable hash chain lin
+INFO added lines containing RFC 2119 key words outside Appendix G:
+   + **Baseline.** This draft is derived from the current-branch English text of VCP v1.2 (`spec/v1.2/VCP-Specification-v1_2_en.md`, SHA-256 `fed1ef2d06bc39f06b4d642dd1b6859cb
+   + | W-05 | Legal scope and non-guarantee statement (VAP v1.2 §1.6, verbatim) | P | **CANDIDATE** — no proposal number | VAP v1.2 §1.6 ("Profiles SHOULD adopt this statement
+   + | OI-2 | No schema location exists for `ErrorDetails`, which §3.2.1 makes REQUIRED | M | v1.2 known issues; VCP-CP-2026-002 §3 |
+   + > 4. code examples, diagrams, tables of examples and other illustrative material, including docstrings such as "REQUIRED for all VCP implementations", which are informati
+   + > **[W-05 · CANDIDATE · Class P · no proposal number]** VAP v1.2.0 Draft 3 §1.6 says "Profiles SHOULD adopt this statement verbatim." VCP v1.2 does not carry it. The quot
+   + > | **Chain continuity** | PrevHash OPTIONAL | No per-event gap detection unless enabled |
+   + │  Note: PrevHash supports per-event chain checks (OPTIONAL)         │
+   + PrevHash-based hash chaining was REQUIRED in v1.0 to prioritize per-event, in-process detection of chain breaks. This remains a valid and valuable integrity mechanism.
+   + In v1.1, PrevHash is OPTIONAL because comparable or stronger integrity properties can be obtained through Merkle-based collection integrity (Layer 2) combined with mandat
+   + Implementations that benefit from per-event chain checks (e.g., HFT systems) SHOULD continue to use PrevHash.
+   + Implementations MAY include PrevHash to create a hash chain for per-event, in-process detection of chain breaks.
+   +     OPTIONAL: Use when per-event chain checks are desired
+   + **MANDATORY**: Merkle tree construction MUST follow RFC 6962. Its distinct leaf and internal-node prefixes give the tree second-preimage resistance.
+   + > **NOTE on Quantum Resistance**: Post-quantum mechanisms are OPTIONAL. DILITHIUM2 and FALCON512 are EXPERIMENTAL (§1.5.1): available for testing and for hybrid (classica
+   + > **Open (OI-4, OI-5):** "All VCP events MUST be digitally signed" stands, but v1.2 defines only the Merkle-root signature below. The bytes an event signature covers are 
+   + > **NOTE on HCH-002**: While PrevHash is OPTIONAL in v1.1, implementations targeting regulatory use cases (the EU business-clock rules in Articles 11–16 of Delegated Regu
+   + | v1.2 producer that copied the former Merkle examples | Diverges from §6.2.1 ("MUST follow RFC 6962"). New batches follow §6.2; earlier batches are preserved |
+   + - **Data.** No data migration is defined. Historical signed data MUST NOT be rewritten.
+   +     REQUIRED for all VCP implementations
+   +     REQUIRED for all VCP implementations
+   +     REQUIRED for verification
+RESULT ALL PASS
