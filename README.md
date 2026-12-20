@@ -211,6 +211,12 @@ migration (CP-009) are under public review and unadopted; CP-008 and CP-009
 were split from the byte contract and migration draft (CP-004). Preserve
 existing signed bytes and release tags.
 
+A [working draft of a possible v1.3](proposals/v1.3-working-draft-2026-12-21/README.md),
+dated 21 December 2026, shows the adopted clause, the texts under review and
+candidate corrections in one document. It is unadopted and is not a release;
+no version number is assigned, and v1.2 remains the current released
+specification.
+
 The 2026-10-09 consistency correction changes pre-GA ERASURE encoding and
 registers the Annex system events. It is not technically identical to RC1.
 See [compatibility and release gates](spec/v1.2/GA-CONSISTENCY.md). The following
