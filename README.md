@@ -107,7 +107,7 @@ VCP produces evidence relevant to regimes such as:
 - EU clock-synchronisation rules — Delegated Regulation (EU) 2025/1155, Articles 11–16, which replaced MiFID II RTS 25 (Delegated Regulation (EU) 2017/574) on 2 March 2026
 - EU AI Act — Article 12 record-keeping, Article 14 human oversight
 - GDPR — Article 17 erasure (crypto-shredding may support, and does not determine, compliance)
-- SEC CAT (Rule 613) and similar global regimes
+- SEC CAT (Rule 613) and similar global regimes. On 20 November 2026 the SEC proposed to rescind Rule 613 and add a new Rule 17a-26 ([File No. S7-2026-40](https://www.sec.gov/rules-regulations/2026/11/s7-2026-40); comments due 25 January 2027); the proposal is not final and Rule 613 remains in force
 
 > **Legal scope (adopted verbatim from VAP v1.2 §1.6).** VAP and its domain profiles define mechanisms for producing **cryptographically verifiable evidence** of AI system decisions. Conformance to VAP or any profile: (a) does **not** constitute compliance with the EU AI Act, GDPR, MiFID II/III, CAT Rule 613, NIS2, FDA SaMD guidance, or any other law or regulation; (b) does **not** constitute a legal determination that any technical mechanism (including crypto-shredding) satisfies a specific legal obligation; (c) does **not** warrant the correctness, fairness, or safety of the underlying AI decisions — only the integrity, completeness (at anchor granularity), and attributability of their records. VAP generates evidence; competent authorities and courts evaluate it.
 

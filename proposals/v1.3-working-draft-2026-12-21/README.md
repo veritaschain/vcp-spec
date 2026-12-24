@@ -66,6 +66,17 @@ one first-party comment of 13 December 2026. No comment from outside VeritasChai
   the EUR-Lex text of Delegated Regulation (EU) 2025/1155 (its application date and the repeal of
   Delegated Regulation (EU) 2017/574 were taken from secondary sources); whether any later amending act
   touches its Articles 11–16.
+- **Checked 25 December 2026 (JST)** ([review record](../../maintenance/2026-12-25/regulatory-reference-review.md));
+  the draft text and its digests are unchanged. (1) NIST has not published FIPS 206, so W-13's open
+  point is answered and the "draft" label in §1.5.1 still has no document behind it. (2) The OJ text of
+  Delegated Regulation (EU) 2025/1155 confirms the repeal with effect from 2 March 2026 (Article 25)
+  and the application of Articles 11–16 from that date (Article 26). (3) Annex IV, Table 2 has no row
+  for general trading activity: it sets 100 microseconds with a granularity of 0.1 microseconds or
+  better for high-frequency algorithmic trading and 1 second for voice, human-intervention
+  request-for-quote and negotiated trading. The "(general)" class kept in the §8.1.1 table of this
+  draft, and the §8.1.2 example, have no counterpart there. (4) Delegated Regulation (EU) 2026/1763
+  (OJ L, 23.10.2026) amends Delegated Regulation (EU) 2025/1155 as regards the OTC derivatives
+  consolidated tape; whether it touches Articles 11–16 was not checked.
 - **Implementation status.** As the v1.2 README records, VCP has zero external implementations. The
   Editor is affiliated with VeritasChain Co., Ltd., which operates VSO and is the only conformity
   assessment body listed in the VC-Certified registry.
