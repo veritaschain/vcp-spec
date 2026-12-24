@@ -1,0 +1,10 @@
+{
+  "algorithm": -19,
+  "authority": "6245b99044c73bf63a28f9134c9351047c626a21f4779b545e2590c3363875b7",
+  "issuer_public": "3cea83c85c9cadf1e9a275e8030e0aad3d1aecd4bfe3663051b9e60d2d0bf6ef",
+  "latest_preverified_root": "a628a78aab424206b61e99f5b593114742546e7b97f8640c7ee11184069663da",
+  "predecessor": "https://previous.example",
+  "service": "https://successor.example",
+  "subject": "urn:example:fixture:primary",
+  "vds": 2
+}

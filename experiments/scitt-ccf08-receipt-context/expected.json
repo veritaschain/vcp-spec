@@ -1,0 +1,122 @@
+{
+  "M1": {
+    "signature_math": "pass",
+    "key": "pass",
+    "digest": "pass",
+    "link": "pass",
+    "inclusion": "pass",
+    "continuity": "pass",
+    "checkpoint": "update",
+    "reason": "linked"
+  },
+  "M2": {
+    "signature_math": "pass",
+    "key": "pass",
+    "digest": "pass",
+    "link": "missing_trusted_root",
+    "inclusion": "open",
+    "continuity": "insufficient",
+    "checkpoint": "hold",
+    "reason": "mixed_without_trusted_root"
+  },
+  "M3": {
+    "signature_math": "pass",
+    "key": "pass",
+    "digest": "missing_statement",
+    "link": "pass",
+    "inclusion": "insufficient",
+    "continuity": "open",
+    "checkpoint": "hold",
+    "reason": "mixed_without_statement"
+  },
+  "M4": {
+    "signature_math": "pass",
+    "key": "pass",
+    "digest": "pass",
+    "link": "no_match",
+    "inclusion": "withheld",
+    "continuity": "failed",
+    "checkpoint": "hold",
+    "reason": "no_proof_for_selected_old_root"
+  },
+  "M5": {
+    "signature_math": "pass",
+    "key": "pass",
+    "digest": "mismatch",
+    "link": "pass",
+    "inclusion": "failed",
+    "continuity": "withheld",
+    "checkpoint": "hold",
+    "reason": "second_statement_digest_differs"
+  },
+  "S1": {
+    "signature_math": "pass",
+    "key": "pass",
+    "digest": "pass",
+    "link": "no_proof",
+    "inclusion": "pass",
+    "continuity": "insufficient",
+    "checkpoint": "hold",
+    "reason": "no_consistency_receipt"
+  },
+  "S2": {
+    "signature_math": "pass",
+    "key": "pass",
+    "digest": "pass",
+    "link": "no_match",
+    "inclusion": "pass",
+    "continuity": "failed",
+    "checkpoint": "hold",
+    "reason": "no_proof_for_selected_old_root"
+  },
+  "S3": {
+    "signature_math": "pass",
+    "key": "pass",
+    "digest": "pass",
+    "link": "pass",
+    "inclusion": "pass",
+    "continuity": "pass",
+    "checkpoint": "update",
+    "reason": "linked"
+  },
+  "S4": {
+    "signature_math": "pass",
+    "key": "pass",
+    "digest": "pass",
+    "link": "different_target",
+    "inclusion": "pass",
+    "continuity": "failed",
+    "checkpoint": "hold",
+    "reason": "newer_root_not_target"
+  },
+  "T1": {
+    "signature_math": "pass",
+    "key": "insufficient",
+    "digest": "pass",
+    "link": "pass",
+    "inclusion": "insufficient",
+    "continuity": "insufficient",
+    "checkpoint": "hold",
+    "reason": "no_independent_configuration_authority"
+  },
+  "T2": {
+    "signature_math": "pass",
+    "key": "denied",
+    "digest": "pass",
+    "link": "pass",
+    "inclusion": "denied",
+    "continuity": "denied",
+    "checkpoint": "hold",
+    "reason": "successor_disallowed"
+  },
+  "T3": {
+    "signature_math": "pass",
+    "key": "partial",
+    "digest": "pass",
+    "link": "pass",
+    "inclusion": "pass",
+    "continuity": "insufficient",
+    "checkpoint": "hold",
+    "reason": "bridge_not_authorized_by_exact_receipt_record"
+  }
+}
