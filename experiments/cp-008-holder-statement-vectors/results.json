@@ -1,0 +1,461 @@
+{
+ "carriedFromReviewVectors": 27,
+ "carriedVerdictChanges": {
+  "outside-interval": "FAIL -> UNASSESSED"
+ },
+ "cases": {
+  "absent": [
+   "ABSENT",
+   [],
+   []
+  ],
+  "acceptance-no-lower-bound": [
+   "PASS",
+   [],
+   []
+  ],
+  "bad-signature": [
+   "FAIL",
+   [
+    "signature"
+   ],
+   []
+  ],
+  "bounds-contradict": [
+   "FAIL",
+   [
+    "time"
+   ],
+   [
+    "interval"
+   ]
+  ],
+  "complete": [
+   "PASS",
+   [],
+   []
+  ],
+  "count-as-number": [
+   "FAIL",
+   [
+    "schema"
+   ],
+   []
+  ],
+  "different-source": [
+   "FAIL",
+   [
+    "approval",
+    "historical",
+    "recordDigests",
+    "records",
+    "retainedRoot"
+   ],
+   []
+  ],
+  "duplicate-artifact": [
+   "FAIL",
+   [
+    "manifest"
+   ],
+   [
+    "interval"
+   ]
+  ],
+  "earlier-statement-listed": [
+   "FAIL",
+   [
+    "chaining"
+   ],
+   []
+  ],
+  "extra-member": [
+   "FAIL",
+   [
+    "schema",
+    "signature",
+    "statement"
+   ],
+   []
+  ],
+  "failure-and-unknown": [
+   "FAIL",
+   [
+    "signature"
+   ],
+   [
+    "interval",
+    "receipt"
+   ]
+  ],
+  "historical-authorization-missing": [
+   "UNASSESSED",
+   [],
+   [
+    "sourceAuthority"
+   ]
+  ],
+  "key-identity-forgery": [
+   "UNASSESSED",
+   [],
+   [
+    "signature"
+   ]
+  ],
+  "key-noncanonical": [
+   "UNASSESSED",
+   [],
+   [
+    "signature"
+   ]
+  ],
+  "key-torsion": [
+   "UNASSESSED",
+   [],
+   [
+    "signature"
+   ]
+  ],
+  "manifest-missing": [
+   "UNASSESSED",
+   [],
+   [
+    "chaining",
+    "interval",
+    "manifest",
+    "recordDigests"
+   ]
+  ],
+  "new-receipt-before-signing": [
+   "PASS",
+   [],
+   []
+  ],
+  "old-identifier": [
+   "FAIL",
+   [
+    "schema",
+    "signature",
+    "statement"
+   ],
+   []
+  ],
+  "order-changed": [
+   "FAIL",
+   [
+    "manifest",
+    "recordDigests"
+   ],
+   [
+    "interval"
+   ]
+  ],
+  "outside-interval": [
+   "UNASSESSED",
+   [],
+   [
+    "interval"
+   ]
+  ],
+  "receipt-missing": [
+   "UNASSESSED",
+   [],
+   [
+    "interval",
+    "receipt"
+   ]
+  ],
+  "receipt-not-final": [
+   "UNASSESSED",
+   [],
+   [
+    "finality",
+    "interval"
+   ]
+  ],
+  "receipt-other-input": [
+   "FAIL",
+   [
+    "input"
+   ],
+   [
+    "interval"
+   ]
+  ],
+  "receipt-other-target": [
+   "FAIL",
+   [
+    "target"
+   ],
+   [
+    "interval"
+   ]
+  ],
+  "resigned-count": [
+   "FAIL",
+   [
+    "statement"
+   ],
+   []
+  ],
+  "resigned-first": [
+   "FAIL",
+   [
+    "statement"
+   ],
+   []
+  ],
+  "resigned-key-id": [
+   "FAIL",
+   [
+    "authority",
+    "statement"
+   ],
+   []
+  ],
+  "resigned-last": [
+   "FAIL",
+   [
+    "statement"
+   ],
+   []
+  ],
+  "resigned-policy": [
+   "FAIL",
+   [
+    "policy",
+    "statement"
+   ],
+   []
+  ],
+  "resigned-source-root": [
+   "FAIL",
+   [
+    "retainedRoot",
+    "statement"
+   ],
+   []
+  ],
+  "revoked-after-seen": [
+   "PASS",
+   [],
+   []
+  ],
+  "revoked-before-seen": [
+   "UNASSESSED",
+   [],
+   [
+    "interval"
+   ]
+  ],
+  "revoked-key": [
+   "FAIL",
+   [
+    "authority"
+   ],
+   []
+  ],
+  "revoked-without-time": [
+   "UNASSESSED",
+   [],
+   [
+    "interval"
+   ]
+  ],
+  "seen-at-end": [
+   "UNASSESSED",
+   [],
+   [
+    "interval"
+   ]
+  ],
+  "seen-before-start": [
+   "FAIL",
+   [
+    "interval"
+   ],
+   []
+  ],
+  "signature-r-torsion": [
+   "FAIL",
+   [
+    "signature"
+   ],
+   []
+  ],
+  "signature-s-plus-l": [
+   "FAIL",
+   [
+    "signature"
+   ],
+   []
+  ],
+  "signed-after-end": [
+   "FAIL",
+   [
+    "interval"
+   ],
+   []
+  ],
+  "signed-duplicate-artifact": [
+   "FAIL",
+   [
+    "manifest"
+   ],
+   []
+  ],
+  "signing-no-lower-bound": [
+   "UNASSESSED",
+   [],
+   [
+    "interval"
+   ]
+  ],
+  "signing-start-after-lower-bound": [
+   "UNASSESSED",
+   [],
+   [
+    "interval"
+   ]
+  ],
+  "source-approval-changed": [
+   "FAIL",
+   [
+    "approval"
+   ],
+   []
+  ],
+  "source-policy-missing": [
+   "UNASSESSED",
+   [],
+   [
+    "policy"
+   ]
+  ],
+  "time-missing": [
+   "UNASSESSED",
+   [],
+   [
+    "interval",
+    "time"
+   ]
+  ],
+  "trust-missing": [
+   "UNASSESSED",
+   [],
+   [
+    "authority",
+    "interval"
+   ]
+  ],
+  "uncommitted-lower-bound": [
+   "UNASSESSED",
+   [],
+   [
+    "interval"
+   ]
+  ],
+  "unstated-no-lower-bound": [
+   "UNASSESSED",
+   [],
+   [
+    "interval"
+   ]
+  ],
+  "unstated-with-lower-bound": [
+   "PASS",
+   [],
+   []
+  ]
+ },
+ "rulesRemoved": {
+  "after-end-open": {
+   "outside-interval": "UNASSESSED -> FAIL",
+   "revoked-before-seen": "UNASSESSED -> FAIL",
+   "seen-at-end": "UNASSESSED -> FAIL"
+  },
+  "chaining": {
+   "earlier-statement-listed": "FAIL -> PASS"
+  },
+  "claimed-time": {
+   "duplicate-artifact": "FAIL -> FAIL",
+   "manifest-missing": "UNASSESSED -> UNASSESSED",
+   "order-changed": "FAIL -> FAIL",
+   "signing-no-lower-bound": "UNASSESSED -> PASS",
+   "uncommitted-lower-bound": "UNASSESSED -> PASS",
+   "unstated-no-lower-bound": "UNASSESSED -> PASS"
+  },
+  "cofactorless": {
+   "signature-r-torsion": "FAIL -> PASS"
+  },
+  "commitment": {
+   "duplicate-artifact": "FAIL -> FAIL",
+   "manifest-missing": "UNASSESSED -> UNASSESSED",
+   "order-changed": "FAIL -> FAIL",
+   "uncommitted-lower-bound": "UNASSESSED -> PASS"
+  },
+  "contradiction": {
+   "bounds-contradict": "FAIL -> PASS"
+  },
+  "duplicates": {
+   "signed-duplicate-artifact": "FAIL -> PASS"
+  },
+  "end-exclusive": {
+   "seen-at-end": "UNASSESSED -> PASS"
+  },
+  "key-check": {
+   "key-identity-forgery": "UNASSESSED -> PASS",
+   "key-noncanonical": "UNASSESSED -> PASS",
+   "key-torsion": "UNASSESSED -> PASS"
+  },
+  "key-subgroup": {
+   "key-torsion": "UNASSESSED -> PASS"
+  },
+  "latest-bound": {
+   "bounds-contradict": "FAIL -> PASS",
+   "new-receipt-before-signing": "PASS -> UNASSESSED"
+  },
+  "lower-after-end": {
+   "signed-after-end": "FAIL -> UNASSESSED"
+  },
+  "lower-bound": {
+   "duplicate-artifact": "FAIL -> FAIL",
+   "manifest-missing": "UNASSESSED -> UNASSESSED",
+   "order-changed": "FAIL -> FAIL",
+   "signing-no-lower-bound": "UNASSESSED -> PASS",
+   "signing-start-after-lower-bound": "UNASSESSED -> PASS",
+   "uncommitted-lower-bound": "UNASSESSED -> PASS",
+   "unstated-no-lower-bound": "UNASSESSED -> PASS"
+  },
+  "receipt-checks": {
+   "receipt-not-final": "UNASSESSED -> UNASSESSED",
+   "receipt-other-input": "FAIL -> FAIL",
+   "receipt-other-target": "FAIL -> FAIL"
+  },
+  "revocation": {
+   "revoked-before-seen": "UNASSESSED -> PASS",
+   "revoked-without-time": "UNASSESSED -> PASS"
+  },
+  "revocation-time": {
+   "revoked-without-time": "UNASSESSED -> PASS"
+  },
+  "s-range": {
+   "signature-s-plus-l": "FAIL -> PASS"
+  },
+  "schema": {
+   "count-as-number": "FAIL -> PASS",
+   "extra-member": "FAIL -> FAIL",
+   "old-identifier": "FAIL -> FAIL"
+  },
+  "unstated-is-signing": {
+   "unstated-no-lower-bound": "UNASSESSED -> PASS"
+  }
+ },
+ "totals": {
+  "ABSENT": 1,
+  "FAIL": 25,
+  "PASS": 5,
+  "UNASSESSED": 18
+ },
+ "vectorSHA256": "f7507d76f5f2f5853090f7d54bfd22f26aef1c7c270a94538bc7489d2dfa1fc0"
+}

@@ -1,0 +1,205 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CP-008 revision 2 draft, local test profile ONLY, unadopted",
+  "$comment": "Exact integer bounds, ordering, digest bindings, key authority, ISO agreement and signatures require semantic checks.",
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+    },
+    "signature": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9+/]{85}[AQgw]==(?![\\s\\S])"
+    },
+    "ns": {
+      "type": "string",
+      "pattern": "^(?:0|[1-9][0-9]{0,18})(?![\\s\\S])"
+    },
+    "count": {
+      "type": "string",
+      "pattern": "^[1-9][0-9]{0,9}(?![\\s\\S])"
+    },
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "Role",
+        "ArtifactID",
+        "Digest"
+      ],
+      "properties": {
+        "Role": {
+          "$ref": "#/$defs/id"
+        },
+        "ArtifactID": {
+          "$ref": "#/$defs/id"
+        },
+        "Digest": {
+          "$ref": "#/$defs/digest"
+        }
+      }
+    },
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "EventID",
+        "RecordDigest",
+        "Signatures"
+      ],
+      "properties": {
+        "EventID": {
+          "$ref": "#/$defs/id"
+        },
+        "RecordDigest": {
+          "$ref": "#/$defs/digest"
+        },
+        "Signatures": {
+          "type": "array",
+          "minItems": 0,
+          "items": {
+            "$ref": "#/$defs/artifact"
+          }
+        }
+      }
+    },
+    "manifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "Entries",
+        "BatchArtifacts"
+      ],
+      "properties": {
+        "Entries": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/entry"
+          }
+        },
+        "BatchArtifacts": {
+          "type": "array",
+          "minItems": 0,
+          "items": {
+            "$ref": "#/$defs/artifact"
+          }
+        }
+      }
+    },
+    "statement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "Profile",
+        "StatementID",
+        "HolderID",
+        "KeyID",
+        "SourceProfile",
+        "ProducerID",
+        "StreamID",
+        "BatchID",
+        "TreeScheme",
+        "SourceRoot",
+        "ManifestDigest",
+        "EventCount",
+        "FirstEventID",
+        "LastEventID",
+        "PolicyID",
+        "PolicyDigest",
+        "ClaimedAtNs",
+        "TargetID"
+      ],
+      "properties": {
+        "Profile": {
+          "const": "VCP-CP008-HOLDER-1"
+        },
+        "StatementID": {
+          "$ref": "#/$defs/id"
+        },
+        "HolderID": {
+          "$ref": "#/$defs/id"
+        },
+        "KeyID": {
+          "$ref": "#/$defs/id"
+        },
+        "SourceProfile": {
+          "$ref": "#/$defs/id"
+        },
+        "ProducerID": {
+          "$ref": "#/$defs/id"
+        },
+        "StreamID": {
+          "$ref": "#/$defs/id"
+        },
+        "BatchID": {
+          "$ref": "#/$defs/id"
+        },
+        "TreeScheme": {
+          "$ref": "#/$defs/id"
+        },
+        "SourceRoot": {
+          "$ref": "#/$defs/digest"
+        },
+        "ManifestDigest": {
+          "$ref": "#/$defs/digest"
+        },
+        "EventCount": {
+          "$ref": "#/$defs/count"
+        },
+        "FirstEventID": {
+          "$ref": "#/$defs/id"
+        },
+        "LastEventID": {
+          "$ref": "#/$defs/id"
+        },
+        "PolicyID": {
+          "$ref": "#/$defs/id"
+        },
+        "PolicyDigest": {
+          "$ref": "#/$defs/digest"
+        },
+        "ClaimedAtNs": {
+          "$ref": "#/$defs/ns"
+        },
+        "TargetID": {
+          "$ref": "#/$defs/id"
+        }
+      }
+    },
+    "envelope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "Statement",
+        "Signature"
+      ],
+      "properties": {
+        "Statement": {
+          "$ref": "#/$defs/statement"
+        },
+        "Signature": {
+          "$ref": "#/$defs/signature"
+        }
+      }
+    }
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "SourceManifest",
+    "Envelope"
+  ],
+  "properties": {
+    "SourceManifest": {
+      "$ref": "#/$defs/manifest"
+    },
+    "Envelope": {
+      "$ref": "#/$defs/envelope"
+    }
+  }
+}
