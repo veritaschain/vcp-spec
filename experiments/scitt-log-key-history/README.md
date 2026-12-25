@@ -71,8 +71,10 @@ What we found in published sources, none of which addresses this exact situation
 - **KH-10.** Two precedents compare the interval with the time the signature was seen and ask for no lower bound: ETSI §5.5.4, and
   [sigstore-go](https://github.com/sigstore/sigstore-go/blob/6d9f61911c6ffc67472e1ca3f80451492b10a39d/pkg/verify/signed_entity.go#L738-L745) for a long-lived signing key.
   For a Rekor v2 checkpoint, which has no log time, sigstore-go [checks no interval at all](https://github.com/sigstore/sigstore-go/blob/6d9f61911c6ffc67472e1ca3f80451492b10a39d/pkg/verify/tlog.go#L118-L145).
-  VSO's own [LTEP experiment](https://github.com/veritaschain/vap-spec/blob/a5643b6ddbf698991a543a2b828ea839b14d5077/experiments/ltep/historical-policy.md) reads
-  an upper bound more strictly when it selects a policy version. The first reading has more support, but the two VSO experiments should not diverge silently.
+  VSO's candidate text [P13 §4](https://github.com/veritaschain/vap-spec/blob/a5643b6ddbf698991a543a2b828ea839b14d5077/proposals/anchor-statement-candidates/README.md#4-the-signature-set)
+  treats an anchor time as an upper bound only, unless a policy explicitly governs registration time. This record does not say
+  what its interval governs, so the answer stays open. An independent lower bound at or after 900, such as a covered entry with a
+  proven not-before time, would settle it under either reading. No case tests that yet.
 
 ## Where each expectation comes from
 
