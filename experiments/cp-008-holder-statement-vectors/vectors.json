@@ -1,0 +1,227 @@
+{"base": {
+ "Envelope": {
+  "Signature": "+LCutcECWHi09TCOByd5ouCSoavQ0E6oknw6X+d0SpHviUMmih1ssGcrIaZUqCvin3elFkSB2n00ltG7NKocCw==",
+  "Statement": {
+   "BatchID": "archive-3",
+   "ClaimedAtNs": "1791504000000000100",
+   "EventCount": "3",
+   "FirstEventID": "old-0",
+   "HolderID": "custodian",
+   "KeyID": "holder",
+   "LastEventID": "old-2",
+   "ManifestDigest": "5259e80abfe3b7b406b9897f1685f780d099d2aa2a0a73dae4ba73e1a0d621fe",
+   "PolicyDigest": "f351807cc38707fbdaada4bfbc43c804b907d64dff8d341ea58da5be39fe717f",
+   "PolicyID": "reg",
+   "ProducerID": "issuer",
+   "Profile": "VCP-CP008-HOLDER-1",
+   "SourceProfile": "lab-archive-1",
+   "SourceRoot": "74d40e43ee94f673bb47b52f32cd069e4a277eeb5084b6b22841efbe383de011",
+   "StatementID": "h-3",
+   "StreamID": "original-stream",
+   "TargetID": "lab-service",
+   "TreeScheme": "lab-6962"
+  }
+ },
+ "Keys": {
+  "holder": "09a7d5ee8666d8d9e69f51038606ea46568e41c1ef78f2d7f99a855330d5c7a5",
+  "producer": "e4ec08f924f2da724df2592ce9fdecf8a94c5dd14c44877dd070dda5ddf1ecca"
+ },
+ "Policy": "cmVnLzEK",
+ "Receipt": {
+  "Fields": [
+   "lab-service",
+   "27a6e9c944b13d9dbf9a7ebd17015bcfb312779ceafda827a9995aced54bad18",
+   "1791504000000003000",
+   true
+  ],
+  "Signature": "yTdrqNm4w9QdZPCzk9xg/c/+R254JPRuREi9xtPuCK0QEf7WfAYl93biE71USKxgzxUgmeH6w5spZAP/q1jvAg=="
+ },
+ "Selected": {
+  "Records": [
+   "df74aade7908494c19901222935930e39bb0272533ce496a48e199e43554206b",
+   "59125c24e568b402a6ca31edf966096c5c003c7573596ef74006862b2be15af3",
+   "99f99157623fc2a59e27c699eee328df4fed20c851b3155a063ffeab5635038e"
+  ],
+  "Statement": {
+   "BatchID": "archive-3",
+   "EventCount": "3",
+   "FirstEventID": "old-0",
+   "HolderID": "custodian",
+   "KeyID": "holder",
+   "LastEventID": "old-2",
+   "ManifestDigest": "5259e80abfe3b7b406b9897f1685f780d099d2aa2a0a73dae4ba73e1a0d621fe",
+   "PolicyDigest": "f351807cc38707fbdaada4bfbc43c804b907d64dff8d341ea58da5be39fe717f",
+   "PolicyID": "reg",
+   "ProducerID": "issuer",
+   "Profile": "VCP-CP008-HOLDER-1",
+   "SourceProfile": "lab-archive-1",
+   "SourceRoot": "74d40e43ee94f673bb47b52f32cd069e4a277eeb5084b6b22841efbe383de011",
+   "StreamID": "original-stream",
+   "TargetID": "lab-service",
+   "TreeScheme": "lab-6962"
+  }
+ },
+ "SourceAuthority": true,
+ "SourceManifest": {
+  "BatchArtifacts": [
+   {
+    "ArtifactID": "root",
+    "Digest": "8bec137b1cbe996e01402b686748e86226733a637d1811f1ef37ac242b2f81ee",
+    "Role": "anchor"
+   },
+   {
+    "ArtifactID": "reg",
+    "Digest": "f351807cc38707fbdaada4bfbc43c804b907d64dff8d341ea58da5be39fe717f",
+    "Role": "policy"
+   },
+   {
+    "ArtifactID": "source-1",
+    "Digest": "c3e5f76cddefbf2c96b16690e17c43010a89ebdda8bd747d9541b9417b949292",
+    "Role": "receipt"
+   }
+  ],
+  "Entries": [
+   {
+    "EventID": "old-0",
+    "RecordDigest": "df74aade7908494c19901222935930e39bb0272533ce496a48e199e43554206b",
+    "Signatures": [
+     {
+      "ArtifactID": "old-0-original",
+      "Digest": "2720c0c9b2a94bf161dcebc4dbea0370cfefc81f1e93c6bd024d156b75b5bfcf",
+      "Role": "original"
+     },
+     {
+      "ArtifactID": "old-0-approval",
+      "Digest": "99cb1cc215d982545bd5471d94535e6a7059ee6e593014322f5a88281710d931",
+      "Role": "approval"
+     }
+    ]
+   },
+   {
+    "EventID": "old-1",
+    "RecordDigest": "59125c24e568b402a6ca31edf966096c5c003c7573596ef74006862b2be15af3",
+    "Signatures": [
+     {
+      "ArtifactID": "old-1-original",
+      "Digest": "ae589e5677c8402075aeac687bb0624518dd7c48f4a79058f0e8c8f2f07acb56",
+      "Role": "original"
+     },
+     {
+      "ArtifactID": "old-1-approval",
+      "Digest": "8e4d52aa10d3c142c9e480b623b5fc87c03d74f2f978396701ef7986374e1666",
+      "Role": "approval"
+     }
+    ]
+   },
+   {
+    "EventID": "old-2",
+    "RecordDigest": "99f99157623fc2a59e27c699eee328df4fed20c851b3155a063ffeab5635038e",
+    "Signatures": [
+     {
+      "ArtifactID": "old-2-original",
+      "Digest": "ca4e7b0f79af49129ffee7c1fe5a3ce87c2af51d78106d1c6bcb1a42dae7af20",
+      "Role": "original"
+     },
+     {
+      "ArtifactID": "old-2-approval",
+      "Digest": "6cb593ae3b36f48fadd84bbb1e4e065745a2e6d11c88500bde8ae87d5277b43e",
+      "Role": "approval"
+     }
+    ]
+   }
+  ]
+ },
+ "SourceReceipts": [
+  {
+   "Fields": [
+    "source-service",
+    "74d40e43ee94f673bb47b52f32cd069e4a277eeb5084b6b22841efbe383de011",
+    "1791504000000000050",
+    true
+   ],
+   "Signature": "EWCgCIHCrvWPfmGlIEVlzpysI6VUzTFT5/JRVf+KpQxV656MyrQlK7M3Zx17a/Kpk3DyQVYqjGhsNz2ZZVF/Bg=="
+  }
+ ],
+ "SourceRows": [
+  {
+   "Approval": "hYUU4pTbCd737qGsfAIyp8A5m0dioJaWnBytMnwcAZ6aq4QPZ1MrSdL7Lx1oOrVu36IBuWiUv5WlwToZbxLhDg==",
+   "Original": "ez5JHpWOI1Z9fvBQ2+IXB07N7TZMmbf+kRbz9XVG+QyFzhJ01rtieo4O4baB5RG103SBEQlfjYMFNnbk18fpAQ==",
+   "Raw": "b2xkLTB8MTc5MTUwNDAwMDAwMDAwMDAwMHwxMC4wMHzmnbHkuqwK"
+  },
+  {
+   "Approval": "UpWb5U57gEfnPX86pSxpV0TirupLA4rUc5D4GIvHSlxfr4ma++lfhHz8btFeDsjd/Ez1xk723TXBTHGmQr9HCA==",
+   "Original": "y5REfs6tqDHJpU1G+2g5ZKLxnzYURnJkWt3tUtfdyvXb9s/q9d6hkSW2EXY8h9B9KoPz0z2d1GmEil7Bqzh6Bg==",
+   "Raw": "b2xkLTF8MTc5MTUwNDAwMDAwMDAwMDAwMXwxMC4wfGXMgQo="
+  },
+  {
+   "Approval": "emYHb2xHv3K7R2Zc1QpFUOpEznN8Z01e+5CK02JSW/i1P/pNulBAaAbaHICWy6S5XMtQOZVeh+GnUV7xI11LAQ==",
+   "Original": "9gjNrYEdO5CVRphNJtglYHPjsLPiy4TcxoIZ+rNxJ0cR6vCZtEVKopbYJTlF8E/vKMOCyzPIT0wQshV+rSpKBA==",
+   "Raw": "b2xkLTJ8MTc5MTUwNDAwMDAwMDAwMDAwMnwwLjAxfMOpCg=="
+  }
+ ],
+ "Trust": {
+  "holder": {
+   "End": "1791504000000010000",
+   "Governs": "signing",
+   "Role": "holder",
+   "Start": "1791504000000000000"
+  },
+  "producer": {
+   "End": "1791504000000010000",
+   "Governs": "signing",
+   "Role": "producer",
+   "Start": "1791504000000000000"
+  }
+ }
+},
+"cases": {
+  "complete": {},
+  "absent": {"Envelope": null, "Receipt": null},
+  "bad-signature": {"Envelope": {"Signature": "ez5JHpWOI1Z9fvBQ2+IXB07N7TZMmbf+kRbz9XVG+QyFzhJ01rtieo4O4baB5RG103SBEQlfjYMFNnbk18fpAQ=="}, "Receipt": {"Fields": ["lab-service", "f80671384d52b4b79e8c80a09152f0aaa5645e3bf1efeae31dfed0ff9482585e", "1791504000000003000", true], "Signature": "cpLJiC3GgA5uZje6FJqWu0mA98Bn+btK6ORAEEDBpxwnR9i5oLc6Lvp0mF29WzHGdooBi2OWvt+qPq/nlKv3Ag=="}},
+  "source-approval-changed": {"SourceRows": [{"Approval": "UpWb5U57gEfnPX86pSxpV0TirupLA4rUc5D4GIvHSlxfr4ma++lfhHz8btFeDsjd/Ez1xk723TXBTHGmQr9HCA==", "Original": "ez5JHpWOI1Z9fvBQ2+IXB07N7TZMmbf+kRbz9XVG+QyFzhJ01rtieo4O4baB5RG103SBEQlfjYMFNnbk18fpAQ==", "Raw": "b2xkLTB8MTc5MTUwNDAwMDAwMDAwMDAwMHwxMC4wMHzmnbHkuqwK"}, {"Approval": "UpWb5U57gEfnPX86pSxpV0TirupLA4rUc5D4GIvHSlxfr4ma++lfhHz8btFeDsjd/Ez1xk723TXBTHGmQr9HCA==", "Original": "y5REfs6tqDHJpU1G+2g5ZKLxnzYURnJkWt3tUtfdyvXb9s/q9d6hkSW2EXY8h9B9KoPz0z2d1GmEil7Bqzh6Bg==", "Raw": "b2xkLTF8MTc5MTUwNDAwMDAwMDAwMDAwMXwxMC4wfGXMgQo="}, {"Approval": "emYHb2xHv3K7R2Zc1QpFUOpEznN8Z01e+5CK02JSW/i1P/pNulBAaAbaHICWy6S5XMtQOZVeh+GnUV7xI11LAQ==", "Original": "9gjNrYEdO5CVRphNJtglYHPjsLPiy4TcxoIZ+rNxJ0cR6vCZtEVKopbYJTlF8E/vKMOCyzPIT0wQshV+rSpKBA==", "Raw": "b2xkLTJ8MTc5MTUwNDAwMDAwMDAwMDAwMnwwLjAxfMOpCg=="}]},
+  "different-source": {"SourceRows": [{"Approval": "hYUU4pTbCd737qGsfAIyp8A5m0dioJaWnBytMnwcAZ6aq4QPZ1MrSdL7Lx1oOrVu36IBuWiUv5WlwToZbxLhDg==", "Original": "ez5JHpWOI1Z9fvBQ2+IXB07N7TZMmbf+kRbz9XVG+QyFzhJ01rtieo4O4baB5RG103SBEQlfjYMFNnbk18fpAQ==", "Raw": "b2xkLTF8MTc5MTUwNDAwMDAwMDAwMDAwMXwxMC4wfGXMgQo="}, {"Approval": "UpWb5U57gEfnPX86pSxpV0TirupLA4rUc5D4GIvHSlxfr4ma++lfhHz8btFeDsjd/Ez1xk723TXBTHGmQr9HCA==", "Original": "y5REfs6tqDHJpU1G+2g5ZKLxnzYURnJkWt3tUtfdyvXb9s/q9d6hkSW2EXY8h9B9KoPz0z2d1GmEil7Bqzh6Bg==", "Raw": "b2xkLTF8MTc5MTUwNDAwMDAwMDAwMDAwMXwxMC4wfGXMgQo="}, {"Approval": "emYHb2xHv3K7R2Zc1QpFUOpEznN8Z01e+5CK02JSW/i1P/pNulBAaAbaHICWy6S5XMtQOZVeh+GnUV7xI11LAQ==", "Original": "9gjNrYEdO5CVRphNJtglYHPjsLPiy4TcxoIZ+rNxJ0cR6vCZtEVKopbYJTlF8E/vKMOCyzPIT0wQshV+rSpKBA==", "Raw": "b2xkLTJ8MTc5MTUwNDAwMDAwMDAwMDAwMnwwLjAxfMOpCg=="}]},
+  "order-changed": {"SourceManifest": {"Entries": [{"EventID": "old-2", "RecordDigest": "99f99157623fc2a59e27c699eee328df4fed20c851b3155a063ffeab5635038e", "Signatures": [{"ArtifactID": "old-2-original", "Digest": "ca4e7b0f79af49129ffee7c1fe5a3ce87c2af51d78106d1c6bcb1a42dae7af20", "Role": "original"}, {"ArtifactID": "old-2-approval", "Digest": "6cb593ae3b36f48fadd84bbb1e4e065745a2e6d11c88500bde8ae87d5277b43e", "Role": "approval"}]}, {"EventID": "old-1", "RecordDigest": "59125c24e568b402a6ca31edf966096c5c003c7573596ef74006862b2be15af3", "Signatures": [{"ArtifactID": "old-1-original", "Digest": "ae589e5677c8402075aeac687bb0624518dd7c48f4a79058f0e8c8f2f07acb56", "Role": "original"}, {"ArtifactID": "old-1-approval", "Digest": "8e4d52aa10d3c142c9e480b623b5fc87c03d74f2f978396701ef7986374e1666", "Role": "approval"}]}, {"EventID": "old-0", "RecordDigest": "df74aade7908494c19901222935930e39bb0272533ce496a48e199e43554206b", "Signatures": [{"ArtifactID": "old-0-original", "Digest": "2720c0c9b2a94bf161dcebc4dbea0370cfefc81f1e93c6bd024d156b75b5bfcf", "Role": "original"}, {"ArtifactID": "old-0-approval", "Digest": "99cb1cc215d982545bd5471d94535e6a7059ee6e593014322f5a88281710d931", "Role": "approval"}]}]}},
+  "duplicate-artifact": {"SourceManifest": {"BatchArtifacts": [{"ArtifactID": "root", "Digest": "8bec137b1cbe996e01402b686748e86226733a637d1811f1ef37ac242b2f81ee", "Role": "anchor"}, {"ArtifactID": "reg", "Digest": "f351807cc38707fbdaada4bfbc43c804b907d64dff8d341ea58da5be39fe717f", "Role": "policy"}, {"ArtifactID": "source-1", "Digest": "c3e5f76cddefbf2c96b16690e17c43010a89ebdda8bd747d9541b9417b949292", "Role": "receipt"}, {"ArtifactID": "root", "Digest": "8bec137b1cbe996e01402b686748e86226733a637d1811f1ef37ac242b2f81ee", "Role": "anchor"}]}},
+  "resigned-count": {"Envelope": {"Signature": "Ngnz3ocVJwNiPnvdBoKopm5XY1D4LJal5D2sfoyx64E2FrOXlc5xR3RWHYhsz74u2/j2iYJIgQl44Jn8JCNgDw==", "Statement": {"EventCount": "2"}}, "Receipt": {"Fields": ["lab-service", "f33ccf1cfe0ed95fd19558effffd5d82fd4e48d4cc322fa2aca5adb777f48a20", "1791504000000003000", true], "Signature": "9Gf5qU+CdgWMIYsQDRu0FeTqJdZ1to3tU1h9dlHhn+g0mdeSoP8wvUiwzF6zcfjwvt12zbcxtokZoEMlwhRkDw=="}},
+  "resigned-first": {"Envelope": {"Signature": "9+4Vg/S0BX9xBKHgbOImJecSqvbvvkbIgDRV4/vCtEVdues9gC7WuC8VPiPSXv8hq0cnv//7gZtZTiFAM9gmCA==", "Statement": {"FirstEventID": "old-1"}}, "Receipt": {"Fields": ["lab-service", "ece9d92252b8b70055db529bfc5c546919454b64e8aa72f652515f498162e0f6", "1791504000000003000", true], "Signature": "Ea3QsVkowP8+LMS/BzAAZBei240G8Wxk0bQ94WO9T8PQjJleEail7DjCggUnU4NLIE7uy+XRmo7+Bfw3mOf0Ag=="}},
+  "resigned-last": {"Envelope": {"Signature": "pVGdGZRxXJxEGEK/nROSK9e70GQF8ci4PNutIn+Wq/JUhon1Pzt8+y6lP8egVxKXGcU2EsWUdISZ5MVXXiqbAA==", "Statement": {"LastEventID": "old-1"}}, "Receipt": {"Fields": ["lab-service", "4cd4d7a379676a1013c6150e4d3a6f1b87bf227f51e0470f1a02258710c749fe", "1791504000000003000", true], "Signature": "50wg2BSIixHlVlVjbDCA3rHNwU+DJtJz6YBhoB6pNXx2gmmJQZSUAz2b/06ejaLGzsqW6yTBAwcAXvq+oWn6Cg=="}},
+  "resigned-source-root": {"Envelope": {"Signature": "BQPwzl44a1rwLlF0xnWLeopyxOrIUIY2ycil78AT8XSaKei5WFUjvwKuV/ZJiHItNPLlajgHSIpShzF4Cal/Cw==", "Statement": {"SourceRoot": "0000000000000000000000000000000000000000000000000000000000000000"}}, "Receipt": {"Fields": ["lab-service", "58d6b8363218c3414e7ccc16c776f13bc6ac61e83697f9f330c9fcbce985717c", "1791504000000003000", true], "Signature": "aFnneFoMkGMnlIY+UaIvJHvqt45sfBJRj9qvfd11/7jvj+yTgt1inZVnX5BFfGzYgF8LUW+/7+xoLlJ/auA+Dw=="}},
+  "resigned-policy": {"Envelope": {"Signature": "CCF5QU361neUUoA4lZ66xxLfl6K6y6WnBeou/82uosrWRkPb52P+2tnoJJjsBgcPaOyoTo2S1DnOuieSNhAFAQ==", "Statement": {"PolicyDigest": "0000000000000000000000000000000000000000000000000000000000000000"}}, "Receipt": {"Fields": ["lab-service", "490d4290adf4cf838bb007cd4046459ecbd0c53b55b3c2181219a85bc619196e", "1791504000000003000", true], "Signature": "6JzkVONzhH/DPgo8kjMBi1xrUjwTOVlBbCx8lOiV4g4BSnAbGLudm+C1S+qFX7TvYvC/QYBnhh1U2My1r1XjAg=="}},
+  "resigned-key-id": {"Envelope": {"Signature": "MhO98PjF4sVypxxnWkvBnJ1wdBvttw2vCVzV3OBvXyHnJAs3D8AY84ZF+ehZmtPPXLvS2c6NZP3L8YnXkzs0AQ==", "Statement": {"KeyID": "producer"}}, "Receipt": {"Fields": ["lab-service", "692350a8b30eb4b909bf4730ade527173bb83120dfb3ade58a494f1b89ec9dc3", "1791504000000003000", true], "Signature": "osNoQeLm9xmiT2GkKLrAo93WdLjiF/HK7UCKFMBG2essdjN88nm/7i/+efDf77SKijISnHr7dKx5Z2YHO1GrCA=="}},
+  "extra-member": {"Envelope": {"Statement": {"Unlisted": "field"}}, "Receipt": {"Fields": ["lab-service", "3f30ac963c25594cdeb177c16e8dba0b9946ab6c2bedf177ee3d1ffbb92d0c61", "1791504000000003000", true], "Signature": "0g/xxqGJt9OUkXff8Gt0oSFK0ULwWALhNvdJAid/UtZD03rliCcwTnGduj7PdazMLh5opWdweumRp4ozmtRKDg=="}},
+  "count-as-number": {"Envelope": {"Statement": {"EventCount": 3}}},
+  "manifest-missing": {"SourceManifest": null},
+  "source-policy-missing": {"Policy": null},
+  "trust-missing": {"Trust": null},
+  "historical-authorization-missing": {"SourceAuthority": null},
+  "outside-interval": {"Trust": {"holder": {"End": "1791504000000002999"}}},
+  "revoked-key": {"Trust": {"holder": {"Excluded": true}}},
+  "receipt-missing": {"Receipt": null},
+  "receipt-other-target": {"Receipt": {"Fields": ["other", "27a6e9c944b13d9dbf9a7ebd17015bcfb312779ceafda827a9995aced54bad18", "1791504000000003000", true], "Signature": "ZvtG9Ly52rkgWBfQdQAWlH/fWLTFiTMY3UL0DbegyiNnwv/gz3vn+tvW22m6I2+PNcBMexo46yc0nFjPHoHGCQ=="}},
+  "receipt-other-input": {"Receipt": {"Fields": ["lab-service", "0000000000000000000000000000000000000000000000000000000000000000", "1791504000000003000", true], "Signature": "vYgEh9AmW1EAglSss6FO9LHb4Ksva9Ku8NFSKLTFBTZCpmpiiJXf6jmOQ9HQ0KCMgfMQZUZelsI7+ClQmukhBQ=="}},
+  "receipt-not-final": {"Receipt": {"Fields": ["lab-service", "27a6e9c944b13d9dbf9a7ebd17015bcfb312779ceafda827a9995aced54bad18", "1791504000000003000", false], "Signature": "evy03Kxtyq0xC9auyrg5oOzOw/qs6FKlidHYzlFb4D1DyBN8z4sePV+sPMzT3o9lXrqinNTw6zb8r6wnh60DAw=="}},
+  "time-missing": {"Receipt": {"Fields": ["lab-service", "27a6e9c944b13d9dbf9a7ebd17015bcfb312779ceafda827a9995aced54bad18", null, true], "Signature": "jwExCLepzHkoZvZ8dVCZV2EJgRJn91S4s9Ad/K1J+Lq8yOKeyzMubRtwiRwymbkrANA2wdPjwr9RUQTmGn4/Bg=="}},
+  "failure-and-unknown": {"Envelope": {"Signature": "ez5JHpWOI1Z9fvBQ2+IXB07N7TZMmbf+kRbz9XVG+QyFzhJ01rtieo4O4baB5RG103SBEQlfjYMFNnbk18fpAQ=="}, "Receipt": null},
+  "seen-at-end": {"Trust": {"holder": {"End": "1791504000000003000"}}},
+  "seen-before-start": {"Trust": {"holder": {"Start": "1791504000000003001"}}},
+  "signed-after-end": {"Trust": {"holder": {"End": "1791504000000000050"}}},
+  "acceptance-no-lower-bound": {"SourceReceipts": null, "Trust": {"holder": {"Governs": "acceptance"}}},
+  "signing-no-lower-bound": {"SourceReceipts": null},
+  "unstated-no-lower-bound": {"SourceReceipts": null, "Trust": {"holder": {"Governs": null}}},
+  "unstated-with-lower-bound": {"Trust": {"holder": {"Governs": null}}},
+  "signing-start-after-lower-bound": {"Trust": {"holder": {"Start": "1791504000000000051"}}},
+  "new-receipt-before-signing": {"Envelope": {"Signature": "smd0Fzf7/IjiSgvpwq77wqiFA+FqaLt+5yWabVpbyvfai+V4/76OONBWAOSHSpGa3a4+ToFLwgujx2zkTNGLBg==", "Statement": {"ManifestDigest": "d4e48d15e2850a67a74cd970a35ffc990c6810bd548ecdadb52073ec120f728d"}}, "Receipt": {"Fields": ["lab-service", "c215695388069d649feb3d0d230ef4dac0d364db2d592702aef37661ffd6dd14", "1791504000000003000", true], "Signature": "8GvYJtWCA9k6tyzbrChGS6mbxB4m+iX5dvK9aPewKp90Oot+MRltx4OcurNmRtJvzhjuxnstidZHQrYqV6vTBA=="}, "Selected": {"Statement": {"ManifestDigest": "d4e48d15e2850a67a74cd970a35ffc990c6810bd548ecdadb52073ec120f728d"}}, "SourceManifest": {"BatchArtifacts": [{"ArtifactID": "root", "Digest": "8bec137b1cbe996e01402b686748e86226733a637d1811f1ef37ac242b2f81ee", "Role": "anchor"}, {"ArtifactID": "reg", "Digest": "f351807cc38707fbdaada4bfbc43c804b907d64dff8d341ea58da5be39fe717f", "Role": "policy"}, {"ArtifactID": "source-1", "Digest": "c3e5f76cddefbf2c96b16690e17c43010a89ebdda8bd747d9541b9417b949292", "Role": "receipt"}, {"ArtifactID": "source-2", "Digest": "53ad09d7d640db7838e26340f96f881d7e3b6dbf74786dcf8796e07e2515e971", "Role": "receipt"}]}, "SourceReceipts": [{"Fields": ["source-service", "74d40e43ee94f673bb47b52f32cd069e4a277eeb5084b6b22841efbe383de011", "1791504000000000050", true], "Signature": "EWCgCIHCrvWPfmGlIEVlzpysI6VUzTFT5/JRVf+KpQxV656MyrQlK7M3Zx17a/Kpk3DyQVYqjGhsNz2ZZVF/Bg=="}, {"Fields": ["source-service", "74d40e43ee94f673bb47b52f32cd069e4a277eeb5084b6b22841efbe383de011", "1791504000000000070", true], "Signature": "AamO/vNNtETBb5MBaj8cqRM2qiyV8QwoupcGxaNoNZ4hR/KBQZQXNdMddLDLNqEgh9Jr0x+2Uh+kYd7Zhnc9Ag=="}], "Trust": {"holder": {"Start": "1791504000000000051"}}},
+  "uncommitted-lower-bound": {"SourceReceipts": [{"Fields": ["source-service", "74d40e43ee94f673bb47b52f32cd069e4a277eeb5084b6b22841efbe383de011", "1791504000000000051", true], "Signature": "G2XNi8VEdKNm2Np9vWsdmqVRf+SmaUzGmT3mfawwWAmOK/mE9vC3b5gkwJzQ+wFTp8v1JzzAD9qL7T/uQC+zBA=="}]},
+  "bounds-contradict": {"Envelope": {"Signature": "Cb7ZcQtMvm7kfekYeE0Bf2xsSRP+V/Ravqm8Ce3T4e4EaGjr6Z4CgbYvaylDQC6rM4esBwTMP9/5f0OyCxBtAw==", "Statement": {"ManifestDigest": "236afe7ec1c77d6ded3fa694812ad82477859ef8ab9577671c860cbaed7d5945"}}, "Receipt": {"Fields": ["lab-service", "1442aa2ac0cd6f206e40aff7876059545d89d8ffbade7d76c59967a8529f1873", "1791504000000003000", true], "Signature": "grS/lhZHKGpVdEo26A3KYUQPUZ9ieIyytgEkQfcZrRtJ2WnEF2jug74qh/89TDkLvKJRdeM3C7KEqlS6u8OxDg=="}, "Selected": {"Statement": {"ManifestDigest": "236afe7ec1c77d6ded3fa694812ad82477859ef8ab9577671c860cbaed7d5945"}}, "SourceManifest": {"BatchArtifacts": [{"ArtifactID": "root", "Digest": "8bec137b1cbe996e01402b686748e86226733a637d1811f1ef37ac242b2f81ee", "Role": "anchor"}, {"ArtifactID": "reg", "Digest": "f351807cc38707fbdaada4bfbc43c804b907d64dff8d341ea58da5be39fe717f", "Role": "policy"}, {"ArtifactID": "source-1", "Digest": "c3e5f76cddefbf2c96b16690e17c43010a89ebdda8bd747d9541b9417b949292", "Role": "receipt"}, {"ArtifactID": "source-2", "Digest": "77bb1c435b4503899573dfacba84bf99e0181ac9641981086ab1519f582d2866", "Role": "receipt"}]}, "SourceReceipts": [{"Fields": ["source-service", "74d40e43ee94f673bb47b52f32cd069e4a277eeb5084b6b22841efbe383de011", "1791504000000000050", true], "Signature": "EWCgCIHCrvWPfmGlIEVlzpysI6VUzTFT5/JRVf+KpQxV656MyrQlK7M3Zx17a/Kpk3DyQVYqjGhsNz2ZZVF/Bg=="}, {"Fields": ["source-service", "74d40e43ee94f673bb47b52f32cd069e4a277eeb5084b6b22841efbe383de011", "1791504000000003001", true], "Signature": "KfmHx8cWfDwdw8jtu+wKFGGXzvXbxgOgSYodmHG4tGc5F9lFNBsWNDfTP44VDelwzqw6qFjKdWT9omyT4BEyCw=="}]},
+  "revoked-without-time": {"Trust": {"holder": {"Revocation": {}}}},
+  "revoked-before-seen": {"Trust": {"holder": {"Revocation": {"EffectiveAtNs": "1791504000000002999"}}}},
+  "revoked-after-seen": {"Trust": {"holder": {"Revocation": {"EffectiveAtNs": "1791504000000003001"}}}},
+  "key-identity-forgery": {"Envelope": {"Signature": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="}, "Keys": {"holder": "0100000000000000000000000000000000000000000000000000000000000000"}, "Receipt": {"Fields": ["lab-service", "b8927ae50acbfb66ae45f4d0e7a73c3716d9c3d62d551074dec7f8d9171fdfdf", "1791504000000003000", true], "Signature": "8mcDaFQwzePXiGl+E5BRb7agt92KIJSQowlv3leZEN5OJRhx1DiI0yW4dzDeC/ycguNGvJLy/KI915rlb6q7Dw=="}},
+  "key-noncanonical": {"Envelope": {"Signature": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="}, "Keys": {"holder": "eeffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7f"}, "Receipt": {"Fields": ["lab-service", "b8927ae50acbfb66ae45f4d0e7a73c3716d9c3d62d551074dec7f8d9171fdfdf", "1791504000000003000", true], "Signature": "8mcDaFQwzePXiGl+E5BRb7agt92KIJSQowlv3leZEN5OJRhx1DiI0yW4dzDeC/ycguNGvJLy/KI915rlb6q7Dw=="}},
+  "key-torsion": {"Envelope": {"Signature": "WGZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmbaZeFm+icZ6ylyrmZ07Scsj8BTFq4Wrcsx6grlJrL8DA=="}, "Keys": {"holder": "e4582a11799927261960aefc79f915b9a971be3e10870d2806657aaccf2a385a"}, "Receipt": {"Fields": ["lab-service", "bf61159b50f83bbae020037a4280498c968c16e7117bf3781fbe3882a883301d", "1791504000000003000", true], "Signature": "lBl2pP06R8yt5K75abtollZc7IDx2lyxvoS2/oFjPZ/zJpMDiFGQO9KX0oIJriNAcg4dcj49c3QDuC/v8o4cBw=="}},
+  "signature-s-plus-l": {"Envelope": {"Signature": "+LCutcECWHi09TCOByd5ouCSoavQ0E6oknw6X+d0SpHcXTmDpIB+CD7IGEkzogr3n3elFkSB2n00ltG7NKocGw=="}, "Receipt": {"Fields": ["lab-service", "dbd86ca1961cdeb4ed9abee2ee6049c8867a93084268723aced65ca142535358", "1791504000000003000", true], "Signature": "xA3x9jdbVWUcEE5v0ikJ9Q1zDanJlV8xpfkOo7uMlTlsy/WPsUk/ydkEjJmG83rfhE4SQph4wjNKilJEzk79Dw=="}},
+  "signature-r-torsion": {"Envelope": {"Signature": "mFGerfNbmVIztRtc0j6cxaKLY5taSvDskDy5YNgbeBlP86Zp56GhSUa98k8bJYH2TrZuE0dIIv+ULElNhO1mCw=="}, "Receipt": {"Fields": ["lab-service", "7e53a99a001044522478a4e45962c4a1f7061a8dcda23dd34dbb224b535c05c5", "1791504000000003000", true], "Signature": "vlLoPxyQer8G41CFF6gQgULDgfDQ1ElVbGMEbDGxqTxg7OZ6m9FAfUxTA/T6Z2LdGosSAMj4OQX+WocqR+h/Bg=="}},
+  "earlier-statement-listed": {"Envelope": {"Signature": "yuUTNnz9S9AIzb2cJ9LLpYdSuUqM3BbfYuJ2Ik+oom3Skxs7j87gIaVMrIm0McmxAhXrD+bmXzg7Mowvfa6zBQ==", "Statement": {"ManifestDigest": "f0ad6d491857d61eb1de2b5b43c73581fa93d633a0883ee07c4c01474dc5ec35"}}, "Receipt": {"Fields": ["lab-service", "915e0ea6a328b1d6a3bd2da02f2b4653a5d0248fd6e2f39dd016619df27ec6bf", "1791504000000003000", true], "Signature": "Kra1WGelSj9rwp3Z8pRbbaInub2UqUybSCsrosXRlf/eNomkeppT4XEDHwfY+FmG5svE5xtVNYcDi8y7iUfPDw=="}, "Selected": {"Statement": {"ManifestDigest": "f0ad6d491857d61eb1de2b5b43c73581fa93d633a0883ee07c4c01474dc5ec35"}}, "SourceManifest": {"BatchArtifacts": [{"ArtifactID": "root", "Digest": "8bec137b1cbe996e01402b686748e86226733a637d1811f1ef37ac242b2f81ee", "Role": "anchor"}, {"ArtifactID": "reg", "Digest": "f351807cc38707fbdaada4bfbc43c804b907d64dff8d341ea58da5be39fe717f", "Role": "policy"}, {"ArtifactID": "source-1", "Digest": "c3e5f76cddefbf2c96b16690e17c43010a89ebdda8bd747d9541b9417b949292", "Role": "receipt"}, {"ArtifactID": "h-2", "Digest": "d27a30b992e6cefb4b45cc81b12dc80973575f83afe11e580fc3cae3b461aa8c", "Role": "holder-statement"}]}},
+  "signed-duplicate-artifact": {"Envelope": {"Signature": "oCyZfvUmVc+luZL0ovu3QVUWGcHV6SA5/QtXcW1Tv+BeCKk6IvSU2vqjTDNwocttspmy/koWroPOvukXusrvBg==", "Statement": {"ManifestDigest": "46dee07b998f9024308552b9c6a0b8ce0b1df871c488f6d049da90f7c0c49569"}}, "Receipt": {"Fields": ["lab-service", "32e88fd4cfe6aec1519b0d59ac30366faea69e74f7bc78eae450d13049e942da", "1791504000000003000", true], "Signature": "Go7ftw1Qv8FFQs5MC8uTEsIgMz1v2NqGSWKw8VW3jsjLjVEcmaeADkXqgY84guMn9PXPguFQsbdXfNC9/TXvAQ=="}, "Selected": {"Statement": {"ManifestDigest": "46dee07b998f9024308552b9c6a0b8ce0b1df871c488f6d049da90f7c0c49569"}}, "SourceManifest": {"BatchArtifacts": [{"ArtifactID": "root", "Digest": "8bec137b1cbe996e01402b686748e86226733a637d1811f1ef37ac242b2f81ee", "Role": "anchor"}, {"ArtifactID": "reg", "Digest": "f351807cc38707fbdaada4bfbc43c804b907d64dff8d341ea58da5be39fe717f", "Role": "policy"}, {"ArtifactID": "source-1", "Digest": "c3e5f76cddefbf2c96b16690e17c43010a89ebdda8bd747d9541b9417b949292", "Role": "receipt"}, {"ArtifactID": "root", "Digest": "8bec137b1cbe996e01402b686748e86226733a637d1811f1ef37ac242b2f81ee", "Role": "anchor"}]}},
+  "old-identifier": {"Envelope": {"Signature": "o6OMRBAl/jMyNcC0qKQdHSzqH7so4tfMW9vUb7E3VYIcGTZws2zuDaSA4ekk8I4Ncp6NxWnvyB3/dz7UJzBFBA==", "Statement": {"Profile": "VCP-CP008-WITNESS-1"}}, "Receipt": {"Fields": ["lab-service", "558a496592aa247f235de5f80343a458007dc78c971a5bbf95f25769d23646a7", "1791504000000003000", true], "Signature": "NDzFRQpmnmVeXJpdtebOtF5pshPayNgfMhzA2ZEj3SJcs8LKVq9povRjptnVyOAdS5IMlxg4axjVD6Q7njiPAg=="}}
+}}
