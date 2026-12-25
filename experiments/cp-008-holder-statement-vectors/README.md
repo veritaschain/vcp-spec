@@ -1,7 +1,7 @@
-# Vectors for the CP-008 revision 2 draft
+# Vectors for CP-008 revision 2
 
-These cases test the [revision 2 draft of VCP-CP-2026-008](../../proposals/integrity-split-2026-12-13/VCP-CP-2026-008-r2-draft.md).
-The draft is not under review and not adopted. The [vectors for the text under review](../cp-008-009-review-vectors/README.md) are unchanged.
+These cases test [revision 2 of VCP-CP-2026-008](../../proposals/integrity-split-2026-12-13/VCP-CP-2026-008-r2.md).
+The proposal is unadopted. The [register](../../decisions/REGISTER.md) records its review status. The [vectors for revision 1](../cp-008-009-review-vectors/README.md) are unchanged.
 
 All records, receipts and keys are synthetic, and the private keys are public. Both evaluators are first-party.
 A pass says nothing about a real archive or about conformance to VCP.
@@ -28,7 +28,7 @@ python -B run.py | cmp - results.json
 
 Both evaluators take JCS, tree and receipt helpers from the existing review vectors, so those parts are not independent of that set.
 
-## What changes from the text under review
+## What changes from revision 1
 
 All 27 CP-008 cases of the review vectors are carried over. Only `outside-interval` changes its verdict, from `FAIL` to `UNASSESSED`.
 The complete case now needs a listed receipt as a lower bound. With the old evidence it is `unstated-no-lower-bound`, which is `UNASSESSED`.

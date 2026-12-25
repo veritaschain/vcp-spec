@@ -1,4 +1,4 @@
-// Second evaluator for the CP-008 revision 2 draft. Prints [verdict, failed, unassessed] for each case.
+// Second evaluator for CP-008 revision 2. Prints [verdict, failed, unassessed] for each case.
 import assert from 'node:assert/strict';
 import {createHash, createPublicKey, verify as opensslVerify} from 'node:crypto';
 import {readFileSync} from 'node:fs';
