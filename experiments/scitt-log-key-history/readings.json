@@ -1,0 +1,90 @@
+{
+ "note": "How each open answer closes under either reading. Nothing here chooses one.",
+ "readings": {
+  "delegation": {
+   "question": "Does delegation to the witness stand when a trusted record says the key was not authorised at the witness time?",
+   "final": {
+    "KH-06": {
+     "witness_delegation": {
+      "not_after": 1900,
+      "open_not_after": null,
+      "held_at_T": true,
+      "basis": "witness delegation + witness clock"
+     }
+    },
+    "KH-07": {
+     "witness_delegation": {
+      "not_after": 1000,
+      "open_not_after": null,
+      "held_at_T": true,
+      "basis": "witness delegation + witness clock"
+     }
+    }
+   },
+   "subject_to_records": {
+    "KH-06": {
+     "witness_delegation": {
+      "not_after": 2000,
+      "open_not_after": null,
+      "held_at_T": false,
+      "basis": "witness delegation + witness clock"
+     }
+    },
+    "KH-07": {
+     "witness_delegation": {
+      "not_after": 2000,
+      "open_not_after": null,
+      "held_at_T": false,
+      "basis": "witness delegation + witness clock"
+     }
+    }
+   }
+  },
+  "log_signature": {
+   "question": "Under delegation, must the auditor also verify the log signature?",
+   "not_required": {
+    "KH-09": {
+     "witness_delegation": {
+      "not_after": 1000,
+      "open_not_after": null,
+      "held_at_T": true,
+      "basis": "witness delegation + witness clock"
+     }
+    }
+   },
+   "required": {
+    "KH-09": {
+     "witness_delegation": {
+      "not_after": 2000,
+      "open_not_after": null,
+      "held_at_T": false,
+      "basis": "witness delegation + witness clock"
+     }
+    }
+   }
+  },
+  "authorised_when": {
+   "question": "Is the key's interval compared with the time the signature was seen, or must signing itself be placed inside it?",
+   "seen": {
+    "KH-10": {
+     "key_evidence": {
+      "not_after": 1000,
+      "open_not_after": null,
+      "held_at_T": true,
+      "basis": "log key record + witness clock"
+     }
+    }
+   },
+   "signed": {
+    "KH-10": {
+     "key_evidence": {
+      "not_after": 2000,
+      "open_not_after": null,
+      "held_at_T": false,
+      "basis": "log key record + witness clock"
+     }
+    }
+   }
+  }
+ }
+}

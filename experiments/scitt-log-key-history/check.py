@@ -130,7 +130,7 @@ def key_record_status(note, records, authorities, log_vkeys, wrong=()):
             status = "contradicts"      # the signature existed before the key was authorised
         elif scope["to"] is not None and t >= scope["to"] and "interval_end_is_ignored" not in wrong:
             status = "not_shown"        # an upper bound past the end cannot place signing inside
-        elif scope["from"] is None or "cosignature_time_is_signing_time" in wrong:
+        elif scope["from"] is None:
             status = "covers"
         else:
             status = "open"             # signing time has no lower bound
@@ -154,7 +154,25 @@ def answer(settled, unresolved, limit, basis):
             "basis": basis if na is not None or op is not None else None}
 
 
-def evaluate(case, meta, art, wrong=()):
+# Reasons a delegated answer or an interval record is disputed, and which reading settles each one.
+DISPUTED = {"contradicts": "delegation", "not_shown": "delegation", "key_unavailable": "log_signature", "open": "authorised_when"}
+ACCEPTS = {"final", "not_required", "seen"}
+
+
+def split(items, disputed, reading):
+    """Times that count, and times that count only if an open question is settled that way."""
+    settled, unresolved = [], []
+    for t, r in items:
+        choice = reading.get(DISPUTED[r]) if r in disputed else "final"
+        if choice is None:
+            unresolved.append(t)
+        elif choice in ACCEPTS:
+            settled.append(t)
+    return settled, unresolved
+
+
+def evaluate(case, meta, art, wrong=(), reading=None):
+    reading = reading or {}
     notes = {c: read_note(art["checkpoints"][c], [art["vkeys"][k] for k in case["log_vkeys"]], art["vkeys"]["witness"])
              for c in case["checkpoints"]}
     records = [art["records"][r] for r in case["records"]]
@@ -174,11 +192,8 @@ def evaluate(case, meta, art, wrong=()):
     if "consistency_carries_key_authority" in wrong and linked and facts[case["checkpoints"][1]]["log_key_record"] == "covers":
         usable = {c: (t, "covers") for c, (t, _) in usable.items()}
     delegated = meta["origin"] in case["local"]["delegated_origins"] or "clock_trust_is_delegation" in wrong
-    w_ok = [t for c, (t, r) in usable.items() if delegated and (r != "contradicts" or "delegation_hides_conflict" in wrong)
-            and not ("delegation_needs_log_key" in wrong and r == "key_unavailable")]
-    w_open = [t for t, r in usable.values() if delegated and r == "contradicts"]
-    k_ok = [t for t, r in usable.values() if r == "covers"]
-    k_open = [t for t, r in usable.values() if r == "open"]
+    w_ok, w_open = split(usable.values() if delegated else [], ("contradicts", "not_shown", "key_unavailable"), reading)
+    k_ok, k_open = split([v for v in usable.values() if v[1] in ("covers", "open")], ("open",), reading)
     if "record_issue_time_is_the_bound" in wrong:
         issued = {json.loads(r["body"])["log_vkey"]: json.loads(r["body"])["issued_at"] for r in records}
         k_ok = [max(t, issued.get(notes[c]["log_vkey"], t)) for c, (t, r) in usable.items() if r == "covers"]
@@ -190,10 +205,10 @@ def evaluate(case, meta, art, wrong=()):
             "witness_delegation": w, "key_evidence": k}
 
 
-def run(wrong=(), art=None, meta=None):
+def run(wrong=(), art=None, meta=None, reading=None):
     meta = meta or json.loads((HERE / "cases.json").read_text("utf-8"))
     art = art or json.loads((HERE / "data/artifacts.json").read_text("utf-8"))
-    return {c["id"]: evaluate(c, meta, art, wrong) for c in meta["cases"]}
+    return {c["id"]: evaluate(c, meta, art, wrong, reading) for c in meta["cases"]}
 
 
 if __name__ == "__main__":

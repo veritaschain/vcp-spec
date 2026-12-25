@@ -16,10 +16,7 @@ WRONG_RULES = {
     "retired_key_is_void": "a retired key counts for nothing, even before its end date",
     "interval_ignores_time": "an interval record is accepted without comparing it to the witness time",
     "interval_end_is_ignored": "only the start of an interval is compared with the witness time",
-    "delegation_hides_conflict": "a contradicting record is dropped once the witness is delegated",
     "successor_is_authority": "the log's own new key may authorise the old one",
-    "delegation_needs_log_key": "the delegated answer is refused when the old public key is lost",
-    "cosignature_time_is_signing_time": "the witness time is read as the log's signing time",
 }
 # Checks removed from the source of check.py. The ten cases do not see these. A control must.
 REMOVED_CHECKS = {
@@ -37,10 +34,10 @@ REMOVED_CHECKS = {
 }
 
 
-def node(meta, art):
+def node(meta, art, reading=None):
     with tempfile.TemporaryDirectory() as tmp:
         p = Path(tmp) / "input.json"
-        p.write_text(json.dumps({"cases": meta, "artifacts": art}), "utf-8")
+        p.write_text(json.dumps({"cases": meta, "artifacts": art, "reading": reading or {}}), "utf-8")
         return json.loads(subprocess.check_output(["node", str(HERE / "check.mjs"), str(p)]))
 
 
@@ -101,7 +98,7 @@ def controls(meta, art):
 
     # Local choices of this test, not taken from a source.
     add("local rule: two trusted records conflict", "KH-03", ((2000, 1000, "open"), lost), lambda a: None, ["K1-1200-to-1800"])
-    add("local rule: cosigned at the end instant", "KH-06", ((1800, None, True), lost), swap("checkpoints", "cp5-1900", build.checkpoint(5, "K1", 1800)))
+    add("local rule: cosigned at the end instant", "KH-06", ((2000, 1800, "open"), lost), swap("checkpoints", "cp5-1900", build.checkpoint(5, "K1", 1800)))
     add("local rule: cosigned at the start instant", "KH-07", ((1200, None, True), (2000, 1200, "open")), swap("checkpoints", "cp5-1000", build.checkpoint(5, "K1", 1200)))
     return out
 
@@ -120,6 +117,25 @@ def main():
     py, js = check.run(), node(meta, art)
     ok("case list", set(py) == set(js) == set(expected))
     report["cases"] = {c: {"python": ok(c + " python", py[c] == e), "node": ok(c + " node", js[c] == e)} for c, e in expected.items()}
+
+    # Each open question, closed either way. Then every question at once: nothing may stay open.
+    questions = read("readings.json")["readings"]
+    report["readings"] = {}
+    for q, body in questions.items():
+        for choice, changes in body.items():
+            if choice == "question":
+                continue
+            want = copy.deepcopy(expected)
+            for case, sides in changes.items():
+                want[case].update(sides)
+            p, n = check.run(reading={q: choice}), node(meta, art, {q: choice})
+            report["readings"][f"{q}={choice}"] = {"changes": sorted(c for c in want if want[c] != expected[c]),
+                                                   "python": ok(f"{q}={choice} python", p == want), "node": ok(f"{q}={choice} node", n == want)}
+    for i, name in enumerate(("first", "second")):
+        every = {q: [c for c in body if c != "question"][i] for q, body in questions.items()}
+        closed = check.run(reading=every)
+        ok(f"all {name} readings leave nothing open", all(s["held_at_T"] != "open" for r in closed.values() for s in (r["witness_delegation"], r["key_evidence"])))
+        ok(f"all {name} readings parity", closed == node(meta, art, every))
 
     # A rule counts as caught only if a policy answer changes, not merely a diagnostic label.
     caught = {m: [c for c, r in check.run((m,)).items() if answers(r) != answers(expected[c])] for m in WRONG_RULES}
