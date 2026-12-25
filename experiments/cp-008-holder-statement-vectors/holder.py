@@ -1,4 +1,4 @@
-"""Evaluate one case against the CP-008 revision 2 draft. `off` disables named rules for the controls."""
+"""Evaluate one case against CP-008 revision 2. `off` disables named rules for the controls."""
 import base64
 import hashlib
 import json
@@ -9,7 +9,7 @@ from jsonschema import Draft202012Validator
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "cp-008-009-review-vectors"))
-import vectors as v  # noqa: E402  Recipe of the text under review: JCS, frames, tree, public test keys.
+import vectors as v  # noqa: E402  Recipe of the revision 1 vectors: JCS, frames, tree, public test keys.
 
 H = "VCP-CP008-HOLDER-1"
 OLD = "VCP-CP008-WITNESS-1"

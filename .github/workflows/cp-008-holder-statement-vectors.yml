@@ -1,4 +1,4 @@
-name: CP-008 revision 2 draft vectors
+name: CP-008 revision 2 vectors
 
 on:
   pull_request:
@@ -6,14 +6,14 @@ on:
       - '.github/workflows/cp-008-holder-statement-vectors.yml'
       - 'experiments/cp-008-holder-statement-vectors/**'
       - 'experiments/cp-008-009-review-vectors/**'
-      - 'proposals/integrity-split-2026-12-13/VCP-CP-2026-008-r2-draft.md'
+      - 'proposals/integrity-split-2026-12-13/VCP-CP-2026-008-r2.md'
   push:
     branches: [main]
     paths:
       - '.github/workflows/cp-008-holder-statement-vectors.yml'
       - 'experiments/cp-008-holder-statement-vectors/**'
       - 'experiments/cp-008-009-review-vectors/**'
-      - 'proposals/integrity-split-2026-12-13/VCP-CP-2026-008-r2-draft.md'
+      - 'proposals/integrity-split-2026-12-13/VCP-CP-2026-008-r2.md'
 
 permissions:
   contents: read

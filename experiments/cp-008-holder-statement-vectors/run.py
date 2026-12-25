@@ -10,9 +10,9 @@ from holder import v
 PINS = {
     "cases.json": "044eabd796929a240c8b3226faa624c4fa08dbe59371dea77692eca0a4090f90",
     "holder.schema.json": "a0f68ebb1a9607b3e593c52490d806cd320c1e13f27e4c2e65ad83b5dcc085a4",
-    "../../proposals/integrity-split-2026-12-13/VCP-CP-2026-008-r2-draft.md": "cfa5fb310bcc79a80a4bb747c24050f1e7c47290b3556594df950065f55f4139",
+    "../../proposals/integrity-split-2026-12-13/VCP-CP-2026-008-r2.md": "504b2db301dbaba4bf71999abc9ad3fe8c5ee1e2b4c9b9f1815230827d8c18d2",
 }
-# Each rule of the draft, and the reading or mistake that replaces it when the rule is off.
+# Each rule of the text, and the reading or mistake that replaces it when the rule is off.
 RULES = {
     "after-end-open": "seen at or after the end is a failure",
     "chaining": "an earlier holder statement may be listed",
