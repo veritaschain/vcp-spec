@@ -161,9 +161,9 @@
   },
   "consistency": "verified",
   "witness_delegation": {
-   "not_after": 1900,
-   "open_not_after": null,
-   "held_at_T": true,
+   "not_after": 2000,
+   "open_not_after": 1900,
+   "held_at_T": "open",
    "basis": "witness delegation + witness clock"
   },
   "key_evidence": {
@@ -248,9 +248,9 @@
   },
   "consistency": "verified",
   "witness_delegation": {
-   "not_after": 1000,
-   "open_not_after": null,
-   "held_at_T": true,
+   "not_after": 2000,
+   "open_not_after": 1000,
+   "held_at_T": "open",
    "basis": "witness delegation + witness clock"
   },
   "key_evidence": {

@@ -42,6 +42,52 @@
    "node": true
   }
  },
+ "readings": {
+  "delegation=final": {
+   "changes": [
+    "KH-06",
+    "KH-07"
+   ],
+   "python": true,
+   "node": true
+  },
+  "delegation=subject_to_records": {
+   "changes": [
+    "KH-06",
+    "KH-07"
+   ],
+   "python": true,
+   "node": true
+  },
+  "log_signature=not_required": {
+   "changes": [
+    "KH-09"
+   ],
+   "python": true,
+   "node": true
+  },
+  "log_signature=required": {
+   "changes": [
+    "KH-09"
+   ],
+   "python": true,
+   "node": true
+  },
+  "authorised_when=seen": {
+   "changes": [
+    "KH-10"
+   ],
+   "python": true,
+   "node": true
+  },
+  "authorised_when=signed": {
+   "changes": [
+    "KH-10"
+   ],
+   "python": true,
+   "node": true
+  }
+ },
  "wrong_rules": {
   "supplied_key_is_authorised": {
    "meaning": "a key that verifies is treated as authorised",
@@ -97,7 +143,6 @@
    "meaning": "a retired key counts for nothing, even before its end date",
    "caught_by": [
     "KH-05",
-    "KH-07",
     "KH-10"
    ]
   },
@@ -115,28 +160,10 @@
     "KH-06"
    ]
   },
-  "delegation_hides_conflict": {
-   "meaning": "a contradicting record is dropped once the witness is delegated",
-   "caught_by": [
-    "KH-07"
-   ]
-  },
   "successor_is_authority": {
    "meaning": "the log's own new key may authorise the old one",
    "caught_by": [
     "KH-08"
-   ]
-  },
-  "delegation_needs_log_key": {
-   "meaning": "the delegated answer is refused when the old public key is lost",
-   "caught_by": [
-    "KH-09"
-   ]
-  },
-  "cosignature_time_is_signing_time": {
-   "meaning": "the witness time is read as the log's signing time",
-   "caught_by": [
-    "KH-10"
    ]
   }
  },
@@ -144,10 +171,7 @@
   "KH-02",
   "KH-04",
   "KH-06",
-  "KH-07",
-  "KH-08",
-  "KH-09",
-  "KH-10"
+  "KH-08"
  ],
  "controls": {
   "damaged: log signature": {

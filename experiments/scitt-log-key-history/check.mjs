@@ -5,6 +5,7 @@ import { readFileSync } from "node:fs";
 const load = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), "utf8"));
 const given = process.argv[2] ? JSON.parse(readFileSync(process.argv[2], "utf8")) : {};
 const meta = given.cases ?? load("cases.json"), art = given.artifacts ?? load("data/artifacts.json");
+const reading = given.reading ?? {};
 const H = (...parts) => createHash("sha256").update(Buffer.concat(parts.map((p) => Buffer.from(p)))).digest();
 const node = (l, r) => H([1], l, r);
 const hex = (s) => Buffer.from(s, "hex");
@@ -77,6 +78,12 @@ function recordStatus(n, records, pinned, logKeys) {
   return first ?? (about.some((r) => logKeys.some((k) => k.pub.toString("hex") === r.signer)) ? "log_key_only" : "none");
 }
 
+// true: counts, false: does not, null: depends on an open question that no reading has settled.
+const settle = (choice, accepting) => (choice === undefined ? null : choice === accepting);
+const byWitness = (r) => (r === "contradicts" || r === "not_shown" ? settle(reading.delegation, "final")
+  : r === "key_unavailable" ? settle(reading.log_signature, "not_required") : true);
+const byRecord = (r) => (r === "covers" ? true : r === "open" ? settle(reading.authorised_when, "seen") : false);
+
 function answer(yes, maybe, limit, basis) {
   const least = (a) => (a.length ? Math.min(...a) : null), na = least(yes);
   let open = least(maybe);
@@ -104,9 +111,9 @@ for (const c of meta.cases) {
   const delegated = c.local.delegated_origins.includes(meta.origin);
   out[c.id] = {
     checkpoints: rows, consistency: linked ? "verified" : "failed",
-    witness_delegation: answer(pick((r) => delegated && r !== "contradicts"), pick((r) => delegated && r === "contradicts"),
+    witness_delegation: answer(pick((r) => delegated && byWitness(r) === true), pick((r) => delegated && byWitness(r) === null),
       limit, "witness delegation + witness clock"),
-    key_evidence: answer(pick((r) => r === "covers"), pick((r) => r === "open"), limit, "log key record + witness clock"),
+    key_evidence: answer(pick((r) => byRecord(r) === true), pick((r) => byRecord(r) === null), limit, "log key record + witness clock"),
   };
 }
 console.log(JSON.stringify(out, null, 1));

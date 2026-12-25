@@ -39,21 +39,40 @@ Each cell gives the upper bound, then whether presence by T is established.
 | KH-03 | 1500 | Exact record for size 5, issued at 2200 | 1000, yes | 1000, yes |
 | KH-04 | 1500 | As KH-03, but the witness is delegated for another origin only | none, **no** | 1000, yes |
 | KH-05 | 1500 | Valid until 1800, no start limit | 1000, yes | 1000, yes |
-| KH-06 | 1950 | Valid until 1800, but the cosignature is dated 1900 | 1900, yes | 2000, **no** |
+| KH-06 | 1950 | Valid until 1800, but the cosignature is dated 1900 | **open** (1900) | 2000, **no** |
 | KH-07 | 1500 | Valid only from 1200 | **open** (1000) | 2000, **no** |
 | KH-08 | 1500 | Exact record signed by K2, the log's own new key | 1000, yes | 2000, **no** |
-| KH-09 | 1500 | K1's public key was not kept | 1000, yes | 2000, **no** |
+| KH-09 | 1500 | K1's public key was not kept | **open** (1000) | 2000, **no** |
 | KH-10 | 1500 | Valid from 900 to 1800 | 1000, yes | **open** (1000) |
 
-`open` marks a question the sources do not settle. It is not a pass.
+`open` marks a question the sources do not settle for a log checkpoint. It is not a pass.
 
-- **KH-07.** The answer in #9 covers a *missing* record. Here a trusted record says K1 was not yet
-  authorised when the witness cosigned. Does the delegation still stand?
-- **KH-10.** An Ed25519 log signature carries no time. The cosignature shows it existed by 1000, not that it
-  was made after 900. Does "authorised for that checkpoint" mean at signing or when the witness saw it?
+## The three open questions
 
-KH-06 differs from KH-07. A signature seen at 1900 may have been made before 1800, so the record does not contradict
-the signature. A reviewer who reads a witness still accepting a retired key as a conflict would mark KH-06 open too.
+[readings.json](readings.json) gives the answer under either reading. Both evaluators check both. Nothing here chooses one.
+
+| Question | Cases | If yes | If no |
+| --- | --- | --- | --- |
+| Does the delegation stand when a trusted record says the key was not authorised at the witness time? | KH-06, KH-07 | 1900, yes. 1000, yes | 2000, no |
+| Is the witness enough when the auditor cannot verify the log signature? | KH-09 | 1000, yes | 2000, no |
+| Is the key's interval compared with the time the signature was *seen*, rather than made? | KH-10 | 1000, yes | 2000, no |
+
+What we found in published sources, none of which addresses this exact situation:
+
+- **KH-06 and KH-07.** The answer in #9 covers a *missing* record, not an adverse one.
+  [ETSI EN 319 102-1 V1.4.1](https://www.etsi.org/deliver/etsi_en/319100_319199/31910201/01.04.01_60/en_31910201v010401p.pdf)
+  makes the two differ for certificates. A signature known to exist before the certificate was issued fails (§5.5.4, step 4 b).
+  One first seen after expiry is indeterminate (Table 6). It says nothing about delegating to a witness.
+  A witness that still accepts a retired key need not be at fault: [witness-network.org](https://github.com/transparency-dev/witness-network/blob/5fa5dec3ebb5fb55fcdce7b5aef3a336b9ba3618/site/content/participate.md)
+  tells witnesses not to change a configured log because a shared list changed.
+- **KH-09.** [tlog-proof](https://github.com/C2SP/C2SP/blob/036496465e60816d209d67dbf550e5f3d7c79d81/tlog-proof.md#verifying-a-tlog-proof), step 2, and
+  [tlog-policy](https://github.com/C2SP/C2SP/blob/036496465e60816d209d67dbf550e5f3d7c79d81/tlog-policy.md#what-is-a-policy) require a signature by a configured log key
+  as well as the cosignatures. Against that, [tlog-witness v1.1.0](https://c2sp.org/tlog-witness@v1.1.0#add-checkpoint) has the witness verify that signature first.
+- **KH-10.** Two precedents compare the interval with the time the signature was seen and ask for no lower bound: ETSI §5.5.4, and
+  [sigstore-go](https://github.com/sigstore/sigstore-go/blob/6d9f61911c6ffc67472e1ca3f80451492b10a39d/pkg/verify/signed_entity.go#L738-L745) for a long-lived signing key.
+  For a Rekor v2 checkpoint, which has no log time, sigstore-go [checks no interval at all](https://github.com/sigstore/sigstore-go/blob/6d9f61911c6ffc67472e1ca3f80451492b10a39d/pkg/verify/tlog.go#L118-L145).
+  VSO's own [LTEP experiment](https://github.com/veritaschain/vap-spec/blob/a5643b6ddbf698991a543a2b828ea839b14d5077/experiments/ltep/historical-policy.md) reads
+  an upper bound more strictly when it selects a policy version. The first reading has more support, but the two VSO experiments should not diverge silently.
 
 ## Where each expectation comes from
 
@@ -63,12 +82,15 @@ the signature. A reviewer who reads a witness still accepting a retired key as a
 | KH-02 | Same rule at a later T. Same shape as the omitted-checkpoint pair in [#9](https://github.com/ietf-wg-scitt/examples/issues/9#issuecomment-7950536923) |
 | KH-03 | PR #10 README: the stricter auditor "would need an additional input". This supplies one |
 | KH-04 | PR #10 README names two separate conditions, authentication for this origin and the clock |
-| KH-05, 06, 07, 10 | Point 3 in #9 (an anchor time is an upper bound) and [tlog-checkpoint v1.1.0](https://c2sp.org/tlog-checkpoint@v1.1.0) (Ed25519 log signatures have no timestamp) |
+| KH-05, 06, 07, 10 | Point 3 in #9 (an anchor time is an upper bound) and [tlog-checkpoint v1.1.0](https://c2sp.org/tlog-checkpoint@v1.1.0) (Ed25519 log signatures have no timestamp). Open answers as above |
 | KH-08 | The policy asks for *independent* evidence. Point 4 in #9 labels a service's own claim as such |
-| KH-09 | [signed-note v1.1.0](https://c2sp.org/signed-note@v1.1.0) (ignore unknown keys) and [tlog-witness v1.1.0](https://c2sp.org/tlog-witness@v1.1.0#add-checkpoint) (verify the log signature before cosigning) |
+| KH-09 | Key evidence: no key, nothing to authorise. Witness delegation: open as above |
 
 Only KH-01 was answered directly in #9. The rest are our derivations and need review.
-KH-09 also departs from the v1 field definition, where `inclusion_verified` needs both signatures.
+
+**Changed after merge.** KH-06 and KH-09 first gave a plain yes under witness delegation. A source review the same day
+found nothing that settles them, so both are now open. The first version also listed one reading of KH-07, KH-09 and KH-10
+as a wrong rule. Those three entries are gone. Inputs and signed bytes are unchanged.
 
 ## Run
 
@@ -83,8 +105,9 @@ python3 upstream.py <checkout of PR #10>/test-vectors/point-in-time/v1
 
 | Check | Result |
 | --- | --- |
-| Python and Node.js against `expected.json`, fixed before either evaluator was written | 10 of 10 each |
-| Twelve wrong policy rules | All change at least one policy answer. KH-02, 04, 06, 07, 08, 09 and 10 are each the only case that catches one of them |
+| Python and Node.js against `expected.json` | 10 of 10 each |
+| Six readings, two for each open question | Expected answers in both languages. With every question closed, nothing stays open |
+| Nine wrong policy rules | All change at least one policy answer. KH-02, 04, 06 and 08 are each the only case that catches one of them |
 | Fifteen controls: eight damaged inputs, four valid but mismatched ones, three local rules | Expected answers, same in both languages |
 | Eleven checks removed from `check.py` one at a time | Every removal is caught by a control. **None is caught by the ten cases** |
 | `data/artifacts.json` rebuilt | Byte-identical |
@@ -121,6 +144,8 @@ None of these asks what a cosigned checkpoint establishes at a time T when the l
   between trusted records outranks coverage, an interval includes its start instant, and it excludes its end instant.
 - A cosignature does not name the log key the witness accepted. The witness monitoring endpoint must return the log
   signature it verified, but only for a recent checkpoint and in an unsigned HTTP response. No case uses it.
+- The set assumes one origin with two successive keys. The witness protocol allows several keys for an origin, but a C2SP
+  [log list](https://github.com/C2SP/C2SP/blob/036496465e60816d209d67dbf550e5f3d7c79d81/tlog-list.md#list-of-logs) gives each log one key. A log that rotates by starting a new origin is a different situation.
 - No Receipt, COSE, live witness, RFC 3161 token, revocation, second witness or non-zero tolerance.
 - One author wrote both evaluators and the expectations. This is not independent reproduction.
 - All signing seeds are public. Never reuse them.
