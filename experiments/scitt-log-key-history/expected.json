@@ -1,0 +1,292 @@
+{
+ "KH-01": {
+  "checkpoints": {
+   "cp5-1000": {
+    "log_signature": "valid",
+    "cosignature": "valid",
+    "inclusion": "verified",
+    "log_key_record": "none"
+   },
+   "cp8-2000": {
+    "log_signature": "valid",
+    "cosignature": "valid",
+    "inclusion": "verified",
+    "log_key_record": "covers"
+   }
+  },
+  "consistency": "verified",
+  "witness_delegation": {
+   "not_after": 1000,
+   "open_not_after": null,
+   "held_at_T": true,
+   "basis": "witness delegation + witness clock"
+  },
+  "key_evidence": {
+   "not_after": 2000,
+   "open_not_after": null,
+   "held_at_T": false,
+   "basis": "log key record + witness clock"
+  }
+ },
+ "KH-02": {
+  "checkpoints": {
+   "cp5-1000": {
+    "log_signature": "valid",
+    "cosignature": "valid",
+    "inclusion": "verified",
+    "log_key_record": "none"
+   },
+   "cp8-2000": {
+    "log_signature": "valid",
+    "cosignature": "valid",
+    "inclusion": "verified",
+    "log_key_record": "covers"
+   }
+  },
+  "consistency": "verified",
+  "witness_delegation": {
+   "not_after": 1000,
+   "open_not_after": null,
+   "held_at_T": true,
+   "basis": "witness delegation + witness clock"
+  },
+  "key_evidence": {
+   "not_after": 2000,
+   "open_not_after": null,
+   "held_at_T": true,
+   "basis": "log key record + witness clock"
+  }
+ },
+ "KH-03": {
+  "checkpoints": {
+   "cp5-1000": {
+    "log_signature": "valid",
+    "cosignature": "valid",
+    "inclusion": "verified",
+    "log_key_record": "covers"
+   },
+   "cp8-2000": {
+    "log_signature": "valid",
+    "cosignature": "valid",
+    "inclusion": "verified",
+    "log_key_record": "covers"
+   }
+  },
+  "consistency": "verified",
+  "witness_delegation": {
+   "not_after": 1000,
+   "open_not_after": null,
+   "held_at_T": true,
+   "basis": "witness delegation + witness clock"
+  },
+  "key_evidence": {
+   "not_after": 1000,
+   "open_not_after": null,
+   "held_at_T": true,
+   "basis": "log key record + witness clock"
+  }
+ },
+ "KH-04": {
+  "checkpoints": {
+   "cp5-1000": {
+    "log_signature": "valid",
+    "cosignature": "valid",
+    "inclusion": "verified",
+    "log_key_record": "covers"
+   },
+   "cp8-2000": {
+    "log_signature": "valid",
+    "cosignature": "valid",
+    "inclusion": "verified",
+    "log_key_record": "covers"
+   }
+  },
+  "consistency": "verified",
+  "witness_delegation": {
+   "not_after": null,
+   "open_not_after": null,
+   "held_at_T": false,
+   "basis": null
+  },
+  "key_evidence": {
+   "not_after": 1000,
+   "open_not_after": null,
+   "held_at_T": true,
+   "basis": "log key record + witness clock"
+  }
+ },
+ "KH-05": {
+  "checkpoints": {
+   "cp5-1000": {
+    "log_signature": "valid",
+    "cosignature": "valid",
+    "inclusion": "verified",
+    "log_key_record": "covers"
+   },
+   "cp8-2000": {
+    "log_signature": "valid",
+    "cosignature": "valid",
+    "inclusion": "verified",
+    "log_key_record": "covers"
+   }
+  },
+  "consistency": "verified",
+  "witness_delegation": {
+   "not_after": 1000,
+   "open_not_after": null,
+   "held_at_T": true,
+   "basis": "witness delegation + witness clock"
+  },
+  "key_evidence": {
+   "not_after": 1000,
+   "open_not_after": null,
+   "held_at_T": true,
+   "basis": "log key record + witness clock"
+  }
+ },
+ "KH-06": {
+  "checkpoints": {
+   "cp5-1900": {
+    "log_signature": "valid",
+    "cosignature": "valid",
+    "inclusion": "verified",
+    "log_key_record": "not_shown"
+   },
+   "cp8-2000": {
+    "log_signature": "valid",
+    "cosignature": "valid",
+    "inclusion": "verified",
+    "log_key_record": "covers"
+   }
+  },
+  "consistency": "verified",
+  "witness_delegation": {
+   "not_after": 1900,
+   "open_not_after": null,
+   "held_at_T": true,
+   "basis": "witness delegation + witness clock"
+  },
+  "key_evidence": {
+   "not_after": 2000,
+   "open_not_after": null,
+   "held_at_T": false,
+   "basis": "log key record + witness clock"
+  }
+ },
+ "KH-07": {
+  "checkpoints": {
+   "cp5-1000": {
+    "log_signature": "valid",
+    "cosignature": "valid",
+    "inclusion": "verified",
+    "log_key_record": "contradicts"
+   },
+   "cp8-2000": {
+    "log_signature": "valid",
+    "cosignature": "valid",
+    "inclusion": "verified",
+    "log_key_record": "covers"
+   }
+  },
+  "consistency": "verified",
+  "witness_delegation": {
+   "not_after": 2000,
+   "open_not_after": 1000,
+   "held_at_T": "open",
+   "basis": "witness delegation + witness clock"
+  },
+  "key_evidence": {
+   "not_after": 2000,
+   "open_not_after": null,
+   "held_at_T": false,
+   "basis": "log key record + witness clock"
+  }
+ },
+ "KH-08": {
+  "checkpoints": {
+   "cp5-1000": {
+    "log_signature": "valid",
+    "cosignature": "valid",
+    "inclusion": "verified",
+    "log_key_record": "log_key_only"
+   },
+   "cp8-2000": {
+    "log_signature": "valid",
+    "cosignature": "valid",
+    "inclusion": "verified",
+    "log_key_record": "covers"
+   }
+  },
+  "consistency": "verified",
+  "witness_delegation": {
+   "not_after": 1000,
+   "open_not_after": null,
+   "held_at_T": true,
+   "basis": "witness delegation + witness clock"
+  },
+  "key_evidence": {
+   "not_after": 2000,
+   "open_not_after": null,
+   "held_at_T": false,
+   "basis": "log key record + witness clock"
+  }
+ },
+ "KH-09": {
+  "checkpoints": {
+   "cp5-1000": {
+    "log_signature": "unknown_key",
+    "cosignature": "valid",
+    "inclusion": "verified",
+    "log_key_record": "key_unavailable"
+   },
+   "cp8-2000": {
+    "log_signature": "valid",
+    "cosignature": "valid",
+    "inclusion": "verified",
+    "log_key_record": "covers"
+   }
+  },
+  "consistency": "verified",
+  "witness_delegation": {
+   "not_after": 1000,
+   "open_not_after": null,
+   "held_at_T": true,
+   "basis": "witness delegation + witness clock"
+  },
+  "key_evidence": {
+   "not_after": 2000,
+   "open_not_after": null,
+   "held_at_T": false,
+   "basis": "log key record + witness clock"
+  }
+ },
+ "KH-10": {
+  "checkpoints": {
+   "cp5-1000": {
+    "log_signature": "valid",
+    "cosignature": "valid",
+    "inclusion": "verified",
+    "log_key_record": "open"
+   },
+   "cp8-2000": {
+    "log_signature": "valid",
+    "cosignature": "valid",
+    "inclusion": "verified",
+    "log_key_record": "covers"
+   }
+  },
+  "consistency": "verified",
+  "witness_delegation": {
+   "not_after": 1000,
+   "open_not_after": null,
+   "held_at_T": true,
+   "basis": "witness delegation + witness clock"
+  },
+  "key_evidence": {
+   "not_after": 2000,
+   "open_not_after": 1000,
+   "held_at_T": "open",
+   "basis": "log key record + witness clock"
+  }
+ }
+}

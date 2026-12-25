@@ -1,0 +1,44 @@
+name: SCITT log key history cases
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/scitt-log-key-history.yml'
+      - 'experiments/scitt-log-key-history/**'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/scitt-log-key-history.yml'
+      - 'experiments/scitt-log-key-history/**'
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    name: Compare both evaluators with the fixed expectations
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+        working-directory: experiments/scitt-log-key-history
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Check frozen inputs and install Python dependencies
+        run: |
+          sha256sum --check SHA256SUMS
+          python -m pip install --disable-pip-version-check --only-binary=:all: -r requirements.txt
+      - name: Run the cases, the wrong rules and the controls
+        run: |
+          python -B run.py > "$RUNNER_TEMP/results.json"
+          cmp results.json "$RUNNER_TEMP/results.json"

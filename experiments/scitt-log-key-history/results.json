@@ -1,0 +1,301 @@
+{
+ "artifacts_rebuilt_identically": true,
+ "cases": {
+  "KH-01": {
+   "python": true,
+   "node": true
+  },
+  "KH-02": {
+   "python": true,
+   "node": true
+  },
+  "KH-03": {
+   "python": true,
+   "node": true
+  },
+  "KH-04": {
+   "python": true,
+   "node": true
+  },
+  "KH-05": {
+   "python": true,
+   "node": true
+  },
+  "KH-06": {
+   "python": true,
+   "node": true
+  },
+  "KH-07": {
+   "python": true,
+   "node": true
+  },
+  "KH-08": {
+   "python": true,
+   "node": true
+  },
+  "KH-09": {
+   "python": true,
+   "node": true
+  },
+  "KH-10": {
+   "python": true,
+   "node": true
+  }
+ },
+ "wrong_rules": {
+  "supplied_key_is_authorised": {
+   "meaning": "a key that verifies is treated as authorised",
+   "caught_by": [
+    "KH-01",
+    "KH-02",
+    "KH-06",
+    "KH-07",
+    "KH-08",
+    "KH-10"
+   ]
+  },
+  "consistency_carries_key_authority": {
+   "meaning": "a later authorised head authorises the earlier one through the consistency proof",
+   "caught_by": [
+    "KH-01",
+    "KH-02",
+    "KH-06",
+    "KH-07",
+    "KH-08",
+    "KH-09",
+    "KH-10"
+   ]
+  },
+  "one_bound_for_both_policies": {
+   "meaning": "the earliest cosigned time is reported whatever the policy",
+   "caught_by": [
+    "KH-02"
+   ]
+  },
+  "record_issue_time_is_the_bound": {
+   "meaning": "the record's issue time replaces the witness time",
+   "caught_by": [
+    "KH-01",
+    "KH-02",
+    "KH-03",
+    "KH-04",
+    "KH-05",
+    "KH-06",
+    "KH-07",
+    "KH-08",
+    "KH-09",
+    "KH-10"
+   ]
+  },
+  "clock_trust_is_delegation": {
+   "meaning": "trusting the witness clock is taken as trusting it for this origin",
+   "caught_by": [
+    "KH-04"
+   ]
+  },
+  "retired_key_is_void": {
+   "meaning": "a retired key counts for nothing, even before its end date",
+   "caught_by": [
+    "KH-05",
+    "KH-07",
+    "KH-10"
+   ]
+  },
+  "interval_ignores_time": {
+   "meaning": "an interval record is accepted without comparing it to the witness time",
+   "caught_by": [
+    "KH-06",
+    "KH-07",
+    "KH-10"
+   ]
+  },
+  "interval_end_is_ignored": {
+   "meaning": "only the start of an interval is compared with the witness time",
+   "caught_by": [
+    "KH-06"
+   ]
+  },
+  "delegation_hides_conflict": {
+   "meaning": "a contradicting record is dropped once the witness is delegated",
+   "caught_by": [
+    "KH-07"
+   ]
+  },
+  "successor_is_authority": {
+   "meaning": "the log's own new key may authorise the old one",
+   "caught_by": [
+    "KH-08"
+   ]
+  },
+  "delegation_needs_log_key": {
+   "meaning": "the delegated answer is refused when the old public key is lost",
+   "caught_by": [
+    "KH-09"
+   ]
+  },
+  "cosignature_time_is_signing_time": {
+   "meaning": "the witness time is read as the log's signing time",
+   "caught_by": [
+    "KH-10"
+   ]
+  }
+ },
+ "cases_that_alone_catch_a_rule": [
+  "KH-02",
+  "KH-04",
+  "KH-06",
+  "KH-07",
+  "KH-08",
+  "KH-09",
+  "KH-10"
+ ],
+ "controls": {
+  "damaged: log signature": {
+   "on": "KH-03",
+   "as_expected": true,
+   "python_equals_node": true
+  },
+  "damaged: cosignature": {
+   "on": "KH-03",
+   "as_expected": true,
+   "python_equals_node": true
+  },
+  "damaged: cosignature timestamp": {
+   "on": "KH-03",
+   "as_expected": true,
+   "python_equals_node": true
+  },
+  "damaged: inclusion proof": {
+   "on": "KH-03",
+   "as_expected": true,
+   "python_equals_node": true
+  },
+  "damaged: record signature": {
+   "on": "KH-03",
+   "as_expected": true,
+   "python_equals_node": true
+  },
+  "damaged: record body": {
+   "on": "KH-03",
+   "as_expected": true,
+   "python_equals_node": true
+  },
+  "damaged: entry bytes": {
+   "on": "KH-03",
+   "as_expected": true,
+   "python_equals_node": true
+  },
+  "damaged: consistency proof": {
+   "on": "KH-03",
+   "as_expected": true,
+   "python_equals_node": true
+  },
+  "mismatch: record covers another checkpoint": {
+   "on": "KH-03",
+   "as_expected": true,
+   "python_equals_node": true
+  },
+  "mismatch: record names the other log key": {
+   "on": "KH-03",
+   "as_expected": true,
+   "python_equals_node": true
+  },
+  "mismatch: record is for another origin": {
+   "on": "KH-03",
+   "as_expected": true,
+   "python_equals_node": true
+  },
+  "mismatch: checkpoint is for another origin": {
+   "on": "KH-03",
+   "as_expected": true,
+   "python_equals_node": true
+  },
+  "local rule: two trusted records conflict": {
+   "on": "KH-03",
+   "as_expected": true,
+   "python_equals_node": true
+  },
+  "local rule: cosigned at the end instant": {
+   "on": "KH-06",
+   "as_expected": true,
+   "python_equals_node": true
+  },
+  "local rule: cosigned at the start instant": {
+   "on": "KH-07",
+   "as_expected": true,
+   "python_equals_node": true
+  }
+ },
+ "removed_checks": {
+  "record scope": {
+   "seen_by_the_ten_cases": false,
+   "caught_by_control": [
+    "mismatch: record covers another checkpoint"
+   ]
+  },
+  "record log key": {
+   "seen_by_the_ten_cases": false,
+   "caught_by_control": [
+    "mismatch: record names the other log key"
+   ]
+  },
+  "record origin": {
+   "seen_by_the_ten_cases": false,
+   "caught_by_control": [
+    "mismatch: record is for another origin"
+   ]
+  },
+  "record signature": {
+   "seen_by_the_ten_cases": false,
+   "caught_by_control": [
+    "damaged: record signature",
+    "damaged: record body"
+   ]
+  },
+  "checkpoint origin": {
+   "seen_by_the_ten_cases": false,
+   "caught_by_control": [
+    "mismatch: checkpoint is for another origin"
+   ]
+  },
+  "inclusion proof": {
+   "seen_by_the_ten_cases": false,
+   "caught_by_control": [
+    "damaged: inclusion proof",
+    "damaged: entry bytes"
+   ]
+  },
+  "cosignature": {
+   "seen_by_the_ten_cases": false,
+   "caught_by_control": [
+    "damaged: cosignature",
+    "damaged: cosignature timestamp"
+   ]
+  },
+  "log signature of a known key": {
+   "seen_by_the_ten_cases": false,
+   "caught_by_control": [
+    "damaged: log signature"
+   ]
+  },
+  "conflict before coverage": {
+   "seen_by_the_ten_cases": false,
+   "caught_by_control": [
+    "local rule: two trusted records conflict"
+   ]
+  },
+  "interval end is exclusive": {
+   "seen_by_the_ten_cases": false,
+   "caught_by_control": [
+    "local rule: cosigned at the end instant"
+   ]
+  },
+  "interval start is inclusive": {
+   "seen_by_the_ten_cases": false,
+   "caught_by_control": [
+    "local rule: cosigned at the start instant"
+   ]
+  }
+ },
+ "failed": []
+}
