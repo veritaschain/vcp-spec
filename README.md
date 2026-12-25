@@ -150,6 +150,11 @@ Mailing-list participation is individual participation, not Working Group adopti
 
 The SCITT architecture and COSE Receipts that VCP v1.2 aligns with (opt-in) are
 now published as **RFC 9943** and **RFC 9942** (June 2026).
+SCRAPI, whose registration and Receipt-resolution interactions revision -07
+describes, was published as **[RFC 10103](https://www.rfc-editor.org/info/rfc10103)**
+(December 2026) from `draft-ietf-scitt-scrapi-11`. Revision -07 cites that
+Internet-Draft, and the reference is an input for the next revision of the
+profile. The VCP v1.2 specification does not cite SCRAPI.
 
 ---
 

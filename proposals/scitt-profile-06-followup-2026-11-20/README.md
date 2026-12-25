@@ -46,6 +46,16 @@ do not silently advance the SCRAPI reference beyond **-11**. On 24 November 2026
 the Datatracker still listed SCRAPI -11 (RFC Editor queue) and CCF profile -06
 (IESG Evaluation) as the latest revisions.
 
+**Later status, checked 26 December 2026.** SCRAPI was published as
+[RFC 10103](https://www.rfc-editor.org/info/rfc10103) from
+`draft-ietf-scitt-scrapi-11`; the Datatracker dates the RFC record
+23 December 2026. The CCF profile is at
+[-08](https://datatracker.ietf.org/doc/draft-ietf-scitt-receipts-ccf-profile/08/)
+and in IETF Last Call until 7 January 2027. The posted -07 and the files in
+this directory are unchanged: they cite SCRAPI -11 and CCF profile -06. Both
+references are inputs for the next revision. RFC 10103 has not been compared
+with -11 section by section here.
+
 ## Changes from -06
 
 | Location in -06 | Problem | Change in -07 |
