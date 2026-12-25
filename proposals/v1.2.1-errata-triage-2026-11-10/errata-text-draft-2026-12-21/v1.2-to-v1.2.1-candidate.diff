@@ -1,0 +1,249 @@
+--- a/spec/v1.2/VCP-Specification-v1_2_en.md
++++ b/proposals/v1.2.1-errata-triage-2026-11-10/errata-text-draft-2026-12-21/VCP-Specification-v1_2_1_en_candidate.md
+@@ -19,6 +19,7 @@
+ 
+ | Version | Date | Changes | Author |
+ |---------|------|---------|--------|
++| 1.2.1 (candidate errata text; unadopted) | — | Errata VCP-ERR-1.2-001 to -003 recorded as notes at §6.2.1, §6.3.1 and §6.1.1. Example code of §6.2.1 and §6.2.3 corrected to the RFC 6962 construction that §6.2.1 requires; the replaced code kept in Appendix G; an informative path-checking example added. No requirement, schema, hash input or signature input changed | VSO Editor (first-party, AI-assisted) |
+ | 1.2 (editorial) | 2026-11-02 | Record the 1 November status and §1.1 clarification; describe the §3.2.2 record as append-only and tamper-evident. No normative requirement, schema, algorithm or tagged artifact changed | VSO |
+ | 1.2 | 2026-07-06 | RECOVERY operational constraints, ERASURE event (GDPR / crypto-shredding), Version Compatibility Matrix, SCITT alignment fields, latency budgets, anchor continuity, multi-actor XREF, Silver-tier guidance | VSO Technical Committee |
+ | 1.1 | 2025-12-30 | Three-layer architecture, External Anchor mandatory, Policy Identification, VCP-XREF, Completeness Guarantees | VSO Technical Committee |
+@@ -788,6 +789,8 @@
+         raise ValueError(f"Unsupported hash algorithm: {algo}")
+ ```
+ 
++> **Erratum VCP-ERR-1.2-003 — exact numbers and JCS (notice).** *[Identifier provisional. The notice is under public review in VCP-CP-2026-003 and is not issued. This bracket is removed, or the note is changed or dropped, according to that decision.]* The published integer wire type, exact-nanosecond intent, and JCS processing need a single interoperable contract. The observed library rejection and potential rounding are distinct findings. Schema-valid JSON alone does not establish portable canonical bytes or preservation of an arbitrary timestamp's exact value.
++
+ #### 6.1.2 Hash Chain Linking (OPTIONAL)
+ 
+ Implementations MAY include PrevHash to create a hash chain for real-time tamper detection.
+@@ -836,6 +839,10 @@
+ 
+ **MANDATORY**: Merkle tree construction MUST follow RFC 6962 to prevent second preimage attacks:
+ 
++> **Erratum VCP-ERR-1.2-001 — Merkle construction and proof examples (notice).** *[Identifier provisional. The notice is under public review in VCP-CP-2026-003 and is not issued. This bracket is removed, or the note is changed or dropped, according to that decision.]* The published builder and path examples do not implement the required RFC 6962 construction consistently. The quickstart verifier is also incompatible with those prefixed hashes. Do not infer RFC conformance or authenticated batch cardinality solely from successful root comparison using these examples. The finite test counts above are not a universal failure rate.
++>
++> **Correction in v1.2.1.** The notice above concerns the example code of §6.2.1 and §6.2.3 as published in v1.1 and v1.2.0; the test counts it mentions are recorded with the erratum in the v1.2 README. That code is replaced below by examples that implement the construction of RFC 6962 §2.1, which the sentence above requires. No requirement is added, removed or changed. The replaced code is reproduced unchanged in Appendix G, so that data produced with it can still be checked. Example code is informative.
++
+ ```python
+ def merkle_hash(data: bytes, leaf: bool = True) -> bytes:
+     """
+@@ -851,32 +858,34 @@
+         return hashlib.sha256(b'\x01' + data).digest()
+ 
+ 
++def merkle_tree_hash(leaves: List[bytes]) -> bytes:
++    """
++    Merkle Tree Hash of RFC 6962 Section 2.1 over an ordered, non-empty list
++
++    The list is split at the largest power of two smaller than its length.
++    No node is duplicated.
++    """
++    n = len(leaves)
++    if n == 0:
++        raise ValueError("this example does not build a tree for an empty batch")
++    if n == 1:
++        return merkle_hash(leaves[0], leaf=True)
++    k = 1
++    while k * 2 < n:
++        k *= 2
++    return merkle_hash(merkle_tree_hash(leaves[:k]) + merkle_tree_hash(leaves[k:]), leaf=False)
++
++
+ def build_merkle_tree(event_hashes: List[str]) -> MerkleTree:
+     """
+-    Build RFC 6962 compliant Merkle tree from event hashes
+-    
++    Build the RFC 6962 Merkle tree over a batch of event hashes
++
+     REQUIRED for all VCP implementations
+     """
+-    # Convert hex strings to bytes
++    # Convert hex strings to bytes (unchanged from the earlier example)
+     leaves = [bytes.fromhex(h) for h in event_hashes]
+-    
+-    # Build tree with domain separation
+-    tree = []
+-    current_level = [merkle_hash(leaf, leaf=True) for leaf in leaves]
+-    tree.append(current_level)
+-    
+-    while len(current_level) > 1:
+-        next_level = []
+-        for i in range(0, len(current_level), 2):
+-            if i + 1 < len(current_level):
+-                combined = current_level[i] + current_level[i + 1]
+-            else:
+-                combined = current_level[i] + current_level[i]  # Duplicate odd node
+-            next_level.append(merkle_hash(combined, leaf=False))
+-        tree.append(next_level)
+-        current_level = next_level
+-    
+-    return MerkleTree(root=current_level[0], levels=tree)
++
++    return MerkleTree(root=merkle_tree_hash(leaves), leaves=leaves)
+ ```
+ 
+ #### 6.2.2 Merkle Root (REQUIRED)
+@@ -900,25 +909,58 @@
+ ```python
+ def generate_audit_path(tree: MerkleTree, leaf_index: int) -> List[str]:
+     """
+-    Generate RFC 6962 audit path for a specific event
+-    
++    Generate the RFC 6962 Section 2.1.1 audit path for a specific event
++
+     REQUIRED for verification
+     """
+-    path = []
+-    index = leaf_index
+-    
+-    for level in tree.levels[:-1]:  # Exclude root level
+-        sibling_index = index ^ 1  # XOR to get sibling
+-        if sibling_index < len(level):
+-            path.append({
+-                "hash": level[sibling_index].hex(),
+-                "position": "left" if sibling_index < index else "right"
+-            })
+-        index //= 2
+-    
+-    return path
++    def path(leaves: List[bytes], m: int) -> List[bytes]:
++        n = len(leaves)
++        if n == 1:
++            return []
++        k = 1
++        while k * 2 < n:
++            k *= 2
++        if m < k:
++            return path(leaves[:k], m) + [merkle_tree_hash(leaves[k:])]
++        return path(leaves[k:], m - k) + [merkle_tree_hash(leaves[:k])]
++
++    if not 0 <= leaf_index < len(tree.leaves):
++        raise ValueError("leaf index out of range")
++    return [node.hex() for node in path(tree.leaves, leaf_index)]
+ ```
+ 
++> **Correction in v1.2.1 (VCP-ERR-1.2-001).** The audit path of RFC 6962 §2.1.1 is a list of node hashes. The example above returns it as a list of hex strings, ordered from the leaf towards the root. The earlier example attached a left/right marker to each element and omitted a sibling that was absent from a stored level.
++
++The following example checks an audit path with the leaf index and the tree size. It follows the procedure of RFC 9162 §2.1.3.2, which keeps the tree construction of RFC 6962. It is informative and adds no requirement.
++
++```python
++def verify_audit_path(event_hash: str, leaf_index: int, tree_size: int,
++                      audit_path: List[str], root: str) -> bool:
++    """
++    Check an audit path using the leaf index and the tree size
++    (procedure of RFC 9162 Section 2.1.3.2)
++
++    Informative example
++    """
++    if tree_size <= 0 or not 0 <= leaf_index < tree_size:
++        return False
++    fn, sn = leaf_index, tree_size - 1
++    r = merkle_hash(bytes.fromhex(event_hash), leaf=True)
++    for p in (bytes.fromhex(x) for x in audit_path):
++        if sn == 0:
++            return False
++        if fn & 1 or fn == sn:
++            r = merkle_hash(p + r, leaf=False)
++            if not fn & 1:
++                while fn != 0 and not fn & 1:
++                    fn >>= 1
++                    sn >>= 1
++        else:
++            r = merkle_hash(r + p, leaf=False)
++        fn >>= 1
++        sn >>= 1
++    return sn == 0 and r.hex() == root
++```
+ ---
+ 
+ ### 6.3 Layer 3: External Verifiability
+@@ -952,6 +994,8 @@
+         raise ValueError(f"Unsupported signature algorithm: {algo}")
+ ```
+ 
++> **Erratum VCP-ERR-1.2-002 — AnchorRecord coverage (notice).** *[Identifier provisional. The notice is under public review in VCP-CP-2026-003 and is not issued. This bracket is removed, or the note is changed or dropped, according to that decision.]* Validity of the example's root signature does not establish the authenticity of the other AnchorRecord fields. Claims based on count, endpoints, or policy need an explicit authenticated binding. The general requirement to sign events and the optional SCITT encoding do not specify that this particular signature covers the full record. An implementation with separately signed metadata is outside this root-only demonstration until its binding is examined.
++
+ #### 6.3.2 Timestamps (REQUIRED)
+ 
+ VCP requires dual-format timestamps for maximum compatibility:
+@@ -1639,6 +1683,79 @@
+ 
+ ---
+ 
++### Appendix G: Example Code of §6.2.1 and §6.2.3 as Published before v1.2.1 (Informative)
++
++This appendix reproduces, unchanged, the example code that v1.1 and v1.2.0 published in §6.2.1 and §6.2.3. It is kept so that roots and paths produced with it can still be recomputed. It is not the construction that §6.2.1 requires: on a level with an odd number of nodes it concatenates the last node with itself, and its path generator omits a sibling that is absent from the stored level (VCP-ERR-1.2-001).
++
++```python
++def merkle_hash(data: bytes, leaf: bool = True) -> bytes:
++    """
++    RFC 6962 compliant Merkle tree hashing
++    
++    REQUIRED for all VCP implementations
++    """
++    if leaf:
++        # Leaf nodes: 0x00 prefix
++        return hashlib.sha256(b'\x00' + data).digest()
++    else:
++        # Internal nodes: 0x01 prefix
++        return hashlib.sha256(b'\x01' + data).digest()
++
++
++def build_merkle_tree(event_hashes: List[str]) -> MerkleTree:
++    """
++    Build RFC 6962 compliant Merkle tree from event hashes
++    
++    REQUIRED for all VCP implementations
++    """
++    # Convert hex strings to bytes
++    leaves = [bytes.fromhex(h) for h in event_hashes]
++    
++    # Build tree with domain separation
++    tree = []
++    current_level = [merkle_hash(leaf, leaf=True) for leaf in leaves]
++    tree.append(current_level)
++    
++    while len(current_level) > 1:
++        next_level = []
++        for i in range(0, len(current_level), 2):
++            if i + 1 < len(current_level):
++                combined = current_level[i] + current_level[i + 1]
++            else:
++                combined = current_level[i] + current_level[i]  # Duplicate odd node
++            next_level.append(merkle_hash(combined, leaf=False))
++        tree.append(next_level)
++        current_level = next_level
++    
++    return MerkleTree(root=current_level[0], levels=tree)
++```
++
++```python
++def generate_audit_path(tree: MerkleTree, leaf_index: int) -> List[str]:
++    """
++    Generate RFC 6962 audit path for a specific event
++    
++    REQUIRED for verification
++    """
++    path = []
++    index = leaf_index
++    
++    for level in tree.levels[:-1]:  # Exclude root level
++        sibling_index = index ^ 1  # XOR to get sibling
++        if sibling_index < len(level):
++            path.append({
++                "hash": level[sibling_index].hex(),
++                "position": "left" if sibling_index < index else "right"
++            })
++        index //= 2
++    
++    return path
++```
++
++VCP-DR-2026-002 records: "Implementations that followed conflicting examples may need an explicitly labelled legacy verification path. Preserve historical signed bytes and their original validation context." This appendix defines no such path and no rule for choosing between constructions. Those questions are outside v1.2.1.
++
++---
++
+ ## 12. References
+ 
+ ### Standards

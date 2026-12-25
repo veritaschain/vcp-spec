@@ -77,3 +77,10 @@ normative effect, implementation/vectors, review evidence and unresolved items.
 Separate M/X work before review rather than treating the proposed v1.2.1 name
 as an approved classification. Existing release tags and signed data remain
 unchanged.
+
+**Draft of 21 December 2026.** A draft of that exact errata text, limited to the
+integrity items (the three notices of VCP-CP-2026-003 and the correction of the
+Merkle example code), is in
+[`errata-text-draft-2026-12-21/`](errata-text-draft-2026-12-21/README.md). It is
+unadopted, no review is open on it, and it does not anticipate the decision on
+VCP-CP-2026-003. The other eligible items in section 2 are not in that draft.
