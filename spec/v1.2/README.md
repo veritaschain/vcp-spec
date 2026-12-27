@@ -131,6 +131,75 @@ The corresponding repository-root files are byte-identical mirrors.
 
 The three-layer integrity architecture introduced in v1.1 (Layer 1 Event Integrity, Layer 2 Collection Integrity / Merkle Tree, Layer 3 External Verifiability) is **unchanged** in v1.2. See Section 6 of the specification for details.
 
+## Errata
+
+Errata to VCP v1.2 are issued under [VCP-PROC-001](../../CHANGE-CONTROL.md). An erratum is issued when its
+decision record is merged. The three entries below are notices. Each states what the published material does
+and does not establish. They change no algorithm, schema, hash input, signature input or tag, and the tagged
+`v1.2.0` files are unchanged. No correction or repair is adopted by them.
+
+| ID | Issued (UTC) | Class | Subject | Decision |
+|---|---|---|---|---|
+| VCP-ERR-1.2-001 | 2026-12-27 | P / S | Merkle construction and proof examples | [VCP-DR-2026-003](../../decisions/VCP-DR-2026-003.md) |
+| VCP-ERR-1.2-002 | 2026-12-27 | P / S | AnchorRecord coverage | [VCP-DR-2026-003](../../decisions/VCP-DR-2026-003.md) |
+| VCP-ERR-1.2-003 | 2026-12-27 | P | Exact numbers and JCS | [VCP-DR-2026-003](../../decisions/VCP-DR-2026-003.md) |
+
+The notice text is the wording reviewed in [VCP-CP-2026-003](https://github.com/veritaschain/vcp-spec/blob/161974a31a445b5e8f6049404d39b110a240d72a/proposals/integrity-2026-10-24/technical-errata-draft.md) (commit `161974a31a445b5e8f6049404d39b110a240d72a`), with line breaks
+removed. The identifiers were assigned by the decision record and were not part of the review. "Recorded
+observations" summarize the same reviewed document and its
+[saved probe](https://github.com/veritaschain/vap-spec/blob/9fa5fbc68075079b4599e16940e9078db976cd59/experiments/vcp-v1.2-integrity-alignment/README.md). The probe used synthetic data and reconstructed selected published algorithms; it is
+first-party and is not a test of any deployed producer.
+
+### VCP-ERR-1.2-001 — Merkle construction and proof examples
+
+- **Affected material:** English specification §§6.2.1–6.2.3 and the Python quickstart proof verifier. The same
+  specification examples appear in v1.1 §§6.2.1–6.2.3.
+- **Recorded observations:** the example builder duplicates the last node on an odd level, which RFC 6962 §2.1
+  does not do. Its root differs from the RFC 6962 root at 11 of the tested sizes from 1 to 16 (3, 5, 6, 7 and
+  9 to 15). It gives the same root for `[e0,e1,e2]` and `[e0,e1,e2,e2]`; this is a structural ambiguity, not a
+  collision in SHA-256. 19 of 136 paths from the example path generator do not fold to the builder's own root.
+  The quickstart verifier omits the leaf and node prefixes and accepts none of the 136 paths.
+- **Notice:**
+
+  > The published builder and path examples do not implement the required RFC 6962 construction consistently. The quickstart verifier is also incompatible with those prefixed hashes. Do not infer RFC conformance or authenticated batch cardinality solely from successful root comparison using these examples. The finite test counts above are not a universal failure rate.
+
+- **What a check based on these examples does not establish:** conformance to RFC 6962, or the number of events
+  in a batch.
+- **Correction:** none is adopted by this erratum. A correction of the example code is a separate proposal.
+
+### VCP-ERR-1.2-002 — AnchorRecord coverage
+
+- **Affected material:** English specification §§6.3.1 and 6.3.3, and the corresponding v1.1 examples.
+- **Recorded observations:** the example signs only the decoded Merkle-root bytes. In the probe, a root signature
+  stayed valid after the claimed count was changed from 8 to 6, the final event identifier from `e7` to `e5`, and
+  the policy identifier. All six presented paths passed a check that does not use the tree size; a size-aware
+  check rejected indices 4 and 5.
+- **Notice:**
+
+  > Validity of the example's root signature does not establish the authenticity of the other AnchorRecord fields. Claims based on count, endpoints, or policy need an explicit authenticated binding. The general requirement to sign events and the optional SCITT encoding do not specify that this particular signature covers the full record. An implementation with separately signed metadata is outside this root-only demonstration until its binding is examined.
+
+- **What a valid example signature does not establish:** the authenticity of `EventCount`, `FirstEventID`,
+  `LastEventID`, `PolicyID`, `Timestamp`, the algorithm information or the external target and proof carried in
+  the same AnchorRecord.
+- **Correction:** none is adopted by this erratum. A signature that covers those fields changes a signature
+  input and is outside a PATCH release.
+
+### VCP-ERR-1.2-003 — Exact numbers and JCS
+
+- **Affected material:** English specification §§6.1.1 and 6.3.2, `Header.TimestampInt` in the event schema, and
+  timestamp fields in the annex syntax fixtures. The v1.1 §6.3.2 example raises the same question.
+- **Recorded observations:** a Python JCS library (`rfc8785` 0.1.4) rejected all 40 valid-fixture Header inputs when
+  their timestamps were parsed as integers. All 40 carry the same value, `1791504000000000000`, which is exactly
+  representable in IEEE 754 binary64. The diagnostic value `1791504000000000001` loses one nanosecond when
+  converted to binary64. Rejection by a library and loss of precision are separate findings.
+- **Notice:**
+
+  > The published integer wire type, exact-nanosecond intent, and JCS processing need a single interoperable contract. The observed library rejection and potential rounding are distinct findings. Schema-valid JSON alone does not establish portable canonical bytes or preservation of an arbitrary timestamp's exact value.
+
+- **What schema-valid JSON does not establish:** portable canonical bytes, or preservation of the exact value of
+  an arbitrary nanosecond timestamp.
+- **Correction:** none is adopted by this erratum. Changing the wire type of a number is outside a PATCH release.
+
 ## Known issues in v1.2 (informative)
 
 ### Integrity review notice — 24 October 2026 (informative)
@@ -153,8 +222,9 @@ implementations have the example's behavior.
 
 The [technical-errata draft](../../proposals/integrity-2026-10-24/technical-errata-draft.md)
 and the [normative-change draft](../../proposals/integrity-2026-10-24/normative-change-draft.md)
-were merged on 24 October 2026 as discussion documents (PR #3 and PR #4). Merging
-them did not adopt them: both remain **unadopted proposals**, not an issued erratum or repaired release. Target
+were merged on 24 October 2026 as discussion documents (PR #3 and PR #4). Merging them did not adopt them. The three notices of the technical-errata draft were issued as errata VCP-ERR-1.2-001 to
+VCP-ERR-1.2-003 on 2026-12-27 ([VCP-DR-2026-003](../../decisions/VCP-DR-2026-003.md)). No repair is adopted: the
+normative-change draft and its successors remain unadopted proposals. Target
 version and migration remain undecided. Existing signed data and fixed releases
 are preserved. VAP integrity alignment is under review; full conformance has
 not been established. Internal synthetic results are not independent third-party
