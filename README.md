@@ -201,14 +201,14 @@ result. The candidate publishes [fixed byte examples](proposals/integrity-2026-1
 and [indexed tree examples](proposals/integrity-2026-10-24/byte-contract-candidate-v0/data/merkle-vectors.jsonl);
 these are first-party research fixtures, not a VCP v1.2 conformance suite.
 The [proposal register](decisions/REGISTER.md) records the status of every
-proposal. As of 13 December 2026, two decisions are recorded: the interim
-change-control procedure ([VCP-PROC-001](CHANGE-CONTROL.md)) is in effect
-([VCP-DR-2026-001](decisions/VCP-DR-2026-001.md)), and the precedence rule
-(CP-002) is adopted ([VCP-DR-2026-002](decisions/VCP-DR-2026-002.md)). Neither
-decision changes a v1.2 file or the `v1.2.0` tag. The errata notices (CP-003),
-the optional detached witness (CP-008) and the versioned event commitments and
-migration (CP-009) are under public review and unadopted; CP-008 and CP-009
-were split from the byte contract and migration draft (CP-004). Preserve
+proposal. As of 27 December 2026, three decisions are recorded: the interim change-control procedure
+([VCP-PROC-001](CHANGE-CONTROL.md)) is in effect ([VCP-DR-2026-001](decisions/VCP-DR-2026-001.md)), the precedence
+rule (CP-002) is adopted ([VCP-DR-2026-002](decisions/VCP-DR-2026-002.md)), and three errata notices (CP-003) are
+issued ([VCP-DR-2026-003](decisions/VCP-DR-2026-003.md)). The notices are in the
+[v1.2 README](spec/v1.2/README.md#errata) and correct nothing in the specification. No decision changes the v1.2
+specification, schema, annex or the `v1.2.0` tag. The optional detached witness (CP-008) and the versioned event
+commitments and migration (CP-009) are under public review and unadopted; both were split from the byte contract and
+migration draft (CP-004). Preserve
 existing signed bytes and release tags.
 
 A [working draft of a possible v1.3](proposals/v1.3-working-draft-2026-12-21/README.md),
