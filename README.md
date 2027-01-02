@@ -141,6 +141,10 @@ leaf index). Neither revision changes a VCP requirement.
 [Receipt-context intake #37](https://github.com/veritaschain/vcp-spec/issues/37)
 tracks the remaining entry-rule and trusted-service questions without adopting new
 verification rules.
+The [external replay with pq-scitt 0.6.0](docs/scitt-receipt-replay-2026-12-31.md)
+records which Receipt results Roberto Locatelli reproduced and why five
+cases have no comparable VSO result. The replay remains outside the counts.
+
 Every message VSO has sent to the IETF SCITT mailing list is listed, with notes on
 wording VSO no longer uses, in the
 [SCITT mailing-list activity record](https://veritaschain.org/standardization/ietf-activity/).
