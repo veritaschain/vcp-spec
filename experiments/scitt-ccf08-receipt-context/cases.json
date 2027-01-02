@@ -1,0 +1,98 @@
+[
+  {
+    "id": "M1",
+    "receipt": "M",
+    "statement": true,
+    "prior": "pinned",
+    "trust": "service",
+    "bridge": null
+  },
+  {
+    "id": "M2",
+    "receipt": "M",
+    "statement": true,
+    "prior": "presented",
+    "trust": "service",
+    "bridge": null
+  },
+  {
+    "id": "M3",
+    "receipt": "M",
+    "statement": false,
+    "prior": "pinned",
+    "trust": "service",
+    "bridge": null
+  },
+  {
+    "id": "M4",
+    "receipt": "M1only",
+    "statement": true,
+    "prior": "pinned",
+    "trust": "service",
+    "bridge": null
+  },
+  {
+    "id": "M5",
+    "receipt": "Mtwo",
+    "statement": true,
+    "prior": "pinned",
+    "trust": "service",
+    "bridge": null
+  },
+  {
+    "id": "S1",
+    "receipt": "I",
+    "statement": true,
+    "prior": "pinned",
+    "trust": "service",
+    "bridge": null
+  },
+  {
+    "id": "S2",
+    "receipt": "I",
+    "statement": true,
+    "prior": "pinned",
+    "trust": "service",
+    "bridge": "C14"
+  },
+  {
+    "id": "S3",
+    "receipt": "I",
+    "statement": true,
+    "prior": "pinned",
+    "trust": "service",
+    "bridge": "C34"
+  },
+  {
+    "id": "S4",
+    "receipt": "I",
+    "statement": true,
+    "prior": "pinned",
+    "trust": "service",
+    "bridge": "C35"
+  },
+  {
+    "id": "T1",
+    "receipt": "M",
+    "statement": true,
+    "prior": "pinned",
+    "trust": "presenter_only",
+    "bridge": null
+  },
+  {
+    "id": "T2",
+    "receipt": "M",
+    "statement": true,
+    "prior": "pinned",
+    "trust": "deny",
+    "bridge": null
+  },
+  {
+    "id": "T3",
+    "receipt": "I",
+    "statement": true,
+    "prior": "pinned",
+    "trust": "receipt_specific",
+    "bridge": "C34"
+  }
+]
