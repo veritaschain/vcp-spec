@@ -54,8 +54,8 @@ GA is a **specification-level publication** status, not an implementation produc
 
 **GA does not claim:**
 
-- **Production track record.** VCP has zero external implementations
-  and no production deployments in institutional trading environments.
+- **Production track record.** GA is a specification milestone. It is not
+  evidence of deployment in institutional trading environments.
   The benchmark figures in Annex §8 are informative and cannot be
   reproduced from published artifacts (see Known issues).
 - **IETF status.** draft-kamimura-scitt-vcp is an individual
