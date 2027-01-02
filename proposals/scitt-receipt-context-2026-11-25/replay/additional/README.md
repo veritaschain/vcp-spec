@@ -31,12 +31,19 @@ that its signature is valid.
 Reproduce from the replay directory:
 ```sh
 work=$(mktemp -d)
+sha256sum -c additional/inputs.sha256
 python additional/generate.py --output "$work/fixtures.json"
+(cd "$work" && sha256sum -c "$OLDPWD/additional/generated.sha256")
 python additional/verify.py "$work/fixtures.json" > "$work/python.json"
 (cd go && go run -mod=readonly ./extra "$work/fixtures.json") > "$work/go.json"
 python additional/compare.py "$work/fixtures.json" "$work/python.json" "$work/go.json"
 sha256sum "$work/fixtures.json" "$work/python.json" "$work/go.json"
 ```
+
+The two `sha256sum -c` lines were added on 2 January 2027. They check the
+generator, the module it imports and the oracle, and then the generated corpus,
+against digests committed on that day
+([note](../external-replay-2026-12-31.md)).
 
 The output records source, statement/entry/Receipt digests, the diagnostic
 signature math, rule matches and scoped outcome. An execution error is not a

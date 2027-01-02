@@ -45,7 +45,9 @@ jobs:
       - name: Generate and verify the separate supplemental cases
         run: |
           mkdir -p "$RUNNER_TEMP/scitt-additional"
+          sha256sum -c additional/inputs.sha256
           python additional/generate.py --output "$RUNNER_TEMP/scitt-additional/fixtures.json"
+          (cd "$RUNNER_TEMP/scitt-additional" && sha256sum -c "$OLDPWD/additional/generated.sha256")
           python additional/verify.py "$RUNNER_TEMP/scitt-additional/fixtures.json" > "$RUNNER_TEMP/scitt-additional/python.json"
           (cd go && go run -mod=readonly ./extra "$RUNNER_TEMP/scitt-additional/fixtures.json") > "$RUNNER_TEMP/scitt-additional/go.json"
           python additional/compare.py "$RUNNER_TEMP/scitt-additional/fixtures.json" "$RUNNER_TEMP/scitt-additional/python.json" "$RUNNER_TEMP/scitt-additional/go.json"

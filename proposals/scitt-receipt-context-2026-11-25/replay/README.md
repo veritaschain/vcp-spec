@@ -1,5 +1,7 @@
 # Replaying seven Receipt-context cases
 
+> **2 January 2027.** An [external replay of Receipt arithmetic](external-replay-2026-12-31.md), reported on 31 December 2026, found no mismatch in the inclusion proofs and signatures it compared for the two original Receipts and the 24 supplemental inputs. VSO has not run that verifier. External replay of the full 22-case corpus, including every context decision, remains open.
+
 > **14 December 2026.** A [two-case comparison with an external Receipt reader](two-case-comparison-2026-12-14.md) reproduced inclusion in CX-09 and a stop at key lookup in CX-10. External replay of the full 22-case corpus remains open.
 
 > **Supplemental execution, 30 November 2026 (JST):** The remaining 15 case IDs now have 24 bounded synthetic assessments. Both Python and Go reports matched the separately committed oracle; the original seven cases/eight assessments also reproduced the recorded outputs. See [the dated result record](additional/observations-2026-11-30.md) and [CI run 46343152538](https://github.com/veritaschain/vcp-spec/actions/runs/46343152538). The earlier statements about 15 unexecuted cases describe the 27 November baseline, not the current draft branch. No independent implementation, normative adoption or full SCITT/VCP conformance is established.
