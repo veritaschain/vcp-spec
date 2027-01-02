@@ -1,0 +1,170 @@
+[
+  {
+    "case": "CX-02",
+    "variant": "policy_bootstrap",
+    "outcome": "context_insufficient_rule",
+    "receipt_math": "valid",
+    "matching_rules": 0
+  },
+  {
+    "case": "CX-03",
+    "variant": "unknown_protected_rule",
+    "outcome": "context_insufficient_rule",
+    "receipt_math": "valid",
+    "matching_rules": 0
+  },
+  {
+    "case": "CX-04",
+    "variant": "authenticated_conflict",
+    "outcome": "rejected_context_conflict",
+    "receipt_math": "valid",
+    "matching_rules": 0
+  },
+  {
+    "case": "CX-05",
+    "variant": "unprotected_map_added",
+    "outcome": "verified_inclusion",
+    "receipt_math": "valid",
+    "matching_rules": 1
+  },
+  {
+    "case": "CX-06",
+    "variant": "retained_length_changed",
+    "outcome": "rejected_receipt_proof_or_signature",
+    "receipt_math": "invalid",
+    "matching_rules": 0
+  },
+  {
+    "case": "CX-07",
+    "variant": "A2_against_A1_root",
+    "outcome": "rejected_receipt_proof_or_signature",
+    "receipt_math": "invalid",
+    "matching_rules": 0
+  },
+  {
+    "case": "CX-08",
+    "variant": "nonminimal_tag",
+    "outcome": "rejected_restricted_input",
+    "receipt_math": "not_checked",
+    "matching_rules": 0
+  },
+  {
+    "case": "CX-08",
+    "variant": "indefinite_array",
+    "outcome": "rejected_restricted_input",
+    "receipt_math": "not_checked",
+    "matching_rules": 0
+  },
+  {
+    "case": "CX-08",
+    "variant": "indefinite_protected_bstr",
+    "outcome": "rejected_restricted_input",
+    "receipt_math": "not_checked",
+    "matching_rules": 0
+  },
+  {
+    "case": "CX-08",
+    "variant": "detached_statement",
+    "outcome": "rejected_restricted_input",
+    "receipt_math": "not_checked",
+    "matching_rules": 0
+  },
+  {
+    "case": "CX-08",
+    "variant": "duplicate_unprotected_label",
+    "outcome": "rejected_restricted_input",
+    "receipt_math": "not_checked",
+    "matching_rules": 0
+  },
+  {
+    "case": "CX-11",
+    "variant": "unsigned_time_only",
+    "outcome": "context_insufficient_rule",
+    "receipt_math": "valid",
+    "matching_rules": 0
+  },
+  {
+    "case": "CX-12",
+    "variant": "exact_binding",
+    "outcome": "verified_inclusion",
+    "receipt_math": "valid",
+    "matching_rules": 1
+  },
+  {
+    "case": "CX-12",
+    "variant": "binding_changed",
+    "outcome": "context_insufficient_rule",
+    "receipt_math": "valid",
+    "matching_rules": 0
+  },
+  {
+    "case": "CX-13",
+    "variant": "two_matching_rules",
+    "outcome": "context_ambiguous_rule",
+    "receipt_math": "valid",
+    "matching_rules": 2
+  },
+  {
+    "case": "CX-14",
+    "variant": "compromised_claimed_old_time",
+    "outcome": "context_insufficient_key",
+    "receipt_math": "valid",
+    "matching_rules": 0
+  },
+  {
+    "case": "CX-15",
+    "variant": "valid_wrong_service",
+    "outcome": "rejected_service",
+    "receipt_math": "valid",
+    "matching_rules": 0
+  },
+  {
+    "case": "CX-16",
+    "variant": "statement_changed",
+    "outcome": "rejected_receipt_proof_or_signature",
+    "receipt_math": "invalid",
+    "matching_rules": 0
+  },
+  {
+    "case": "CX-16",
+    "variant": "proof_changed",
+    "outcome": "rejected_receipt_proof_or_signature",
+    "receipt_math": "invalid",
+    "matching_rules": 0
+  },
+  {
+    "case": "CX-16",
+    "variant": "signature_changed",
+    "outcome": "rejected_receipt_proof_or_signature",
+    "receipt_math": "invalid",
+    "matching_rules": 0
+  },
+  {
+    "case": "CX-18",
+    "variant": "original_size_4",
+    "outcome": "verified_inclusion",
+    "receipt_math": "valid",
+    "matching_rules": 1
+  },
+  {
+    "case": "CX-18",
+    "variant": "mutated_size_3",
+    "outcome": "verified_inclusion",
+    "receipt_math": "valid",
+    "matching_rules": 1
+  },
+  {
+    "case": "CX-20",
+    "variant": "other_allowed_service",
+    "outcome": "context_insufficient_rule",
+    "receipt_math": "valid",
+    "matching_rules": 0
+  },
+  {
+    "case": "CX-20",
+    "variant": "different_entry",
+    "outcome": "context_insufficient_rule",
+    "receipt_math": "valid",
+    "matching_rules": 0
+  }
+]
